@@ -3,7 +3,7 @@ import { Search, X, SlidersHorizontal } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { DotGridHero } from "@/components/DotGridHero";
-import { categories, peptides } from "@/data/peptides";
+import { categories, peptides, type Category } from "@/data/peptides";
 import { cn } from "@/lib/utils";
 
 const categoryDescriptions: Record<string, string> = {
@@ -21,7 +21,7 @@ const Catalog = () => {
   const filtered = useMemo(() => {
     return peptides.filter((p) => {
       const matchQ = q ? (p.name + " " + p.shortDescription).toLowerCase().includes(q.toLowerCase()) : true;
-      const matchC = filter === "Todos" ? true : p.categories.includes(filter as any);
+      const matchC = filter === "Todos" ? true : p.categories.includes(filter as Category);
       return matchQ && matchC;
     });
   }, [q, filter]);
