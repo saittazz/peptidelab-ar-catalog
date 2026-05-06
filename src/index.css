@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 42% 6%;
+    --foreground: 210 20% 98%;
+
+    --card: 222 36% 11%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 222 36% 11%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 192 100% 50%;
+    --primary-foreground: 222 42% 6%;
+
+    --secondary: 222 36% 15%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 222 33% 13%;
+    --muted-foreground: 217 20% 58%;
+
+    --accent: 159 100% 45%;
+    --accent-foreground: 222 42% 6%;
+
+    --destructive: 0 95% 74%;
+    --destructive-foreground: 222 42% 6%;
+
+    --border: 219 30% 16%;
+    --input: 219 30% 16%;
+    --ring: 192 100% 50%;
+
+    --warning: 28 90% 65%;
+    --error: 0 95% 74%;
+    --success: 159 100% 45%;
+    --whatsapp: 142 70% 49%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(192 100% 50%), hsl(159 100% 45%));
+    --gradient-primary-h: linear-gradient(90deg, hsl(192 100% 50%), hsl(159 100% 45%));
+    --gradient-subtle: linear-gradient(135deg, hsl(192 100% 50% / 0.12), hsl(159 100% 45% / 0.08));
+    --shadow-glow-sm: 0 0 18px -4px hsl(192 100% 50% / 0.35);
+    --shadow-glow: 0 0 35px -6px hsl(192 100% 50% / 0.45);
+    --shadow-glow-lg: 0 0 70px -10px hsl(192 100% 50% / 0.5);
+    --shadow-glow-accent: 0 0 35px -6px hsl(159 100% 45% / 0.4);
+    --shadow-card: 0 8px 40px -8px hsl(222 60% 2% / 0.6);
+    --shadow-card-hover: 0 20px 60px -12px hsl(222 60% 2% / 0.8);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(192 100% 50% / 0.25);
+    color: hsl(210 20% 98%);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(192 100% 50% / 0.7);
+    outline-offset: 2px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+@layer utilities {
+  /* Gradient fills */
+  .gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+  .gradient-primary-h {
+    background-image: var(--gradient-primary-h);
+  }
+  .gradient-subtle {
+    background-image: var(--gradient-subtle);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background-image: var(--gradient-primary-h);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Glow shadows */
+  .glow { box-shadow: var(--shadow-glow); }
+  .glow-sm { box-shadow: var(--shadow-glow-sm); }
+  .glow-lg { box-shadow: var(--shadow-glow-lg); }
+  .glow-accent { box-shadow: var(--shadow-glow-accent); }
+
+  /* Dot grid patterns */
+  .dot-grid {
+    background-image: radial-gradient(hsl(192 100% 50% / 0.15) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .dot-grid-sm {
+    background-image: radial-gradient(hsl(192 100% 50% / 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: hsl(var(--background) / 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+  .glass-card {
+    background: hsl(var(--card) / 0.75);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+
+  /* Shimmer for badges / decorative elements */
+  .shimmer-badge {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--card)) 0%,
+      hsl(var(--primary) / 0.15) 40%,
+      hsl(var(--accent) / 0.15) 60%,
+      hsl(var(--card)) 100%
+    );
+    background-size: 600px 100%;
+    animation: shimmer 2.8s linear infinite;
+  }
+
+  /* Gradient border cards */
+  .card-gradient-border {
+    position: relative;
+    z-index: 0;
+  }
+  .card-gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--radius) + 1px);
+    background: var(--gradient-primary);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .card-gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Noise texture overlay */
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Eyebrow labels */
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-primary;
+  }
+}

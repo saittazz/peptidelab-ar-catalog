@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Administrator\\\\peptidelab-ar-catalog-main\" -Depth 2 | Where-Object { -not $_.FullName.Contains\\('node_modules'\\) } | Select-Object Name, PSIsContainer | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Administrator\\\\peptidelab-ar-catalog-main\" -Recurse | Select-Object -Property @{Name=\"Path\";Expression={$_.FullName}}, @{Name=\"Type\";Expression={if\\($_.PSIsContainer\\){\"DIR\"}else{\"FILE\"}}}, @{Name=\"Name\";Expression={$_.Name}} | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Administrator\\\\peptidelab-ar-catalog-main\\\\src\" -Recurse | Where-Object {$_.Extension -in @\\('.tsx', '.ts', '.css'\\)} | Select-Object -Property @{Name=\"RelativePath\";Expression={$_.FullName.Replace\\(\"C:\\\\Users\\\\Administrator\\\\peptidelab-ar-catalog-main\\\\\", \"\"\\)}} | Sort-Object RelativePath)",
+      "PowerShell(ls *)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Administrator\\\\peptidelab-ar-catalog-main\" -Force | Select-Object Name, @{N='Type';E={if\\($_.PSIsContainer\\){'DIR'}else{'FILE'}}} | Format-Table -AutoSize)"
+    ]
+  }
+}
