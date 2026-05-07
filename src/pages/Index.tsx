@@ -90,7 +90,7 @@ const Home = () => {
               <span className="text-primary font-medium">Argentina</span>
             </div>
 
-            <h1 className="font-display text-[2.4rem] sm:text-5xl md:text-7xl lg:text-[5.5rem] font-bold leading-[1.02] tracking-tight mb-7 animate-slide-in-left [animation-delay:80ms]">
+            <h1 className="font-display text-[1.7rem] sm:text-5xl md:text-6xl lg:text-[5rem] font-bold leading-[1.02] tracking-tight mb-7 animate-slide-in-left [animation-delay:80ms]">
               Ciencia que{" "}
               <span className="text-gradient relative">
                 se siente
