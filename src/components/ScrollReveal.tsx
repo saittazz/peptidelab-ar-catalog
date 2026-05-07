@@ -21,10 +21,8 @@ export const ScrollReveal = ({ children, delay = 0, className }: ScrollRevealPro
       };
 
   return (
-    <div ref={ref} style={{ display: "contents" }}>
-      <div className={className} style={innerStyle}>
-        {children}
-      </div>
+    <div ref={ref} className={className} style={innerStyle}>
+      {children}
     </div>
   );
 };
