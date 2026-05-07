@@ -5,6 +5,7 @@ import { Layout } from "@/components/Layout";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { ProductCard } from "@/components/ProductCard";
 import { DotGridHero } from "@/components/DotGridHero";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { peptides } from "@/data/peptides";
 
 const features = [
@@ -220,11 +221,13 @@ const Home = () => {
       {/* ─── Features ─── */}
       <section className="py-16 md:py-28 relative">
         <div className="container">
-          <div className="max-w-2xl mb-16 animate-fade-in-up">
-            <p className="eyebrow mb-3">Por qué PeptideLab AR</p>
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-              Confianza, pureza<br />y atención real.
-            </h2>
+          <div className="max-w-2xl mb-16">
+            <ScrollReveal><p className="eyebrow mb-3">Por qué PeptideLab AR</p></ScrollReveal>
+            <ScrollReveal delay={80}>
+              <h2 className="text-4xl md:text-5xl font-bold leading-tight">
+                Confianza, pureza<br />y atención real.
+              </h2>
+            </ScrollReveal>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -250,9 +253,9 @@ const Home = () => {
       <section className="py-16 md:py-28 border-t border-border/40">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <div className="animate-fade-in-up">
-              <p className="eyebrow mb-3">Catálogo</p>
-              <h2 className="text-4xl md:text-5xl font-bold">Productos destacados</h2>
+            <div>
+              <ScrollReveal><p className="eyebrow mb-3">Catálogo</p></ScrollReveal>
+              <ScrollReveal delay={80}><h2 className="text-4xl md:text-5xl font-bold">Productos destacados</h2></ScrollReveal>
             </div>
             <PrimaryButton as={Link} to="/catalogo" variant="outline" className="animate-fade-in-up">
               Ver catálogo completo <ArrowRight size={14} />
@@ -272,11 +275,13 @@ const Home = () => {
       <section className="py-16 md:py-28 border-t border-border/40">
         <div className="container grid lg:grid-cols-2 gap-14 items-center">
           <div className="animate-slide-in-left">
-            <p className="eyebrow mb-3">Educación</p>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">¿Qué son los péptidos?</h2>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-md">
-              Pequeñas cadenas de aminoácidos que actúan como mensajeros precisos del cuerpo. Encajan en receptores específicos —como una llave en una cerradura— activando procesos de reparación, regulación y bienestar.
-            </p>
+            <ScrollReveal><p className="eyebrow mb-3">Educación</p></ScrollReveal>
+            <ScrollReveal delay={80}><h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">¿Qué son los péptidos?</h2></ScrollReveal>
+            <ScrollReveal delay={160}>
+              <p className="text-muted-foreground text-lg leading-relaxed mb-8 max-w-md">
+                Pequeñas cadenas de aminoácidos que actúan como mensajeros precisos del cuerpo. Encajan en receptores específicos —como una llave en una cerradura— activando procesos de reparación, regulación y bienestar.
+              </p>
+            </ScrollReveal>
             <PrimaryButton as={Link} to="/que-son-los-peptidos">
               Leer más <ArrowRight size={14} />
             </PrimaryButton>
@@ -316,15 +321,21 @@ const Home = () => {
         <div className="absolute inset-0 dot-grid opacity-20" />
         <div className="absolute inset-0 border-y border-border/40" />
         <div className="container relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs text-primary font-medium mb-6 animate-fade-in-up">
-            <Zap size={12} /> Respuesta rápida
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-5 animate-fade-in-up [animation-delay:80ms]">
-            ¿No sabés cuál elegir?
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed animate-fade-in-up [animation-delay:160ms]">
-            Nuestro equipo te orienta sin compromiso. Contanos tu objetivo y te recomendamos el compuesto ideal.
-          </p>
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs text-primary font-medium mb-6">
+              <Zap size={12} /> Respuesta rápida
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={80}>
+            <h2 className="text-4xl md:text-5xl font-bold mb-5">
+              ¿No sabés cuál elegir?
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal delay={160}>
+            <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+              Nuestro equipo te orienta sin compromiso. Contanos tu objetivo y te recomendamos el compuesto ideal.
+            </p>
+          </ScrollReveal>
           <div className="flex flex-wrap justify-center gap-3 animate-fade-in-up [animation-delay:240ms]">
             <PrimaryButton
               as="a"

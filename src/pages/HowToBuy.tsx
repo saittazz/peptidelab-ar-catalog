@@ -2,6 +2,7 @@ import { MessageCircle, CreditCard, Truck, PackageCheck, Banknote, Building2, Wa
 import { Layout } from "@/components/Layout";
 import { DotGridHero } from "@/components/DotGridHero";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const steps = [
   { icon: MessageCircle, title: "Consultanos", text: "Escribinos por WhatsApp o desde el formulario contándonos qué péptido necesitás." },
@@ -52,7 +53,7 @@ const HowToBuy = () => {
 
       <section className="py-12 md:py-16 border-t border-border">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10 animate-slide-in-left">Métodos de pago</h2>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-10">Métodos de pago</h2></ScrollReveal>
           <div className="grid sm:grid-cols-3 gap-4">
             {[
               { icon: Building2, t: "Transferencia bancaria", d: "CBU / Alias en pesos argentinos" },
@@ -75,7 +76,7 @@ const HowToBuy = () => {
 
       <section className="py-12 md:py-16 border-t border-border">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 animate-slide-in-left">Envíos</h2>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-6">Envíos</h2></ScrollReveal>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="bg-card border border-border rounded-xl p-6 animate-slide-in-left">
               <h3 className="font-display font-semibold mb-2">CABA y GBA</h3>
@@ -91,7 +92,7 @@ const HowToBuy = () => {
 
       <section className="py-12 md:py-16 border-t border-border">
         <div className="container max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10">Preguntas frecuentes</h2>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-10">Preguntas frecuentes</h2></ScrollReveal>
           <FAQAccordion items={faq} />
         </div>
       </section>
