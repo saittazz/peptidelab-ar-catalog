@@ -3,6 +3,7 @@ import { Search, X, SlidersHorizontal } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { DotGridHero } from "@/components/DotGridHero";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { categories, peptides, type Category } from "@/data/peptides";
 import { cn } from "@/lib/utils";
 
@@ -92,8 +93,8 @@ const Catalog = () => {
             <div className="mb-8 flex gap-4 items-start p-4 bg-card/60 border border-border/60 rounded-xl animate-scale-in">
               <div className="w-1 self-stretch rounded-full gradient-primary shrink-0" />
               <div>
-                <h2 className="text-base font-semibold mb-1">{filter}</h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">{categoryDescriptions[filter]}</p>
+                <ScrollReveal delay={80}><h2 className="text-base font-semibold mb-1">{filter}</h2></ScrollReveal>
+                <ScrollReveal delay={160}><p className="text-sm text-muted-foreground leading-relaxed">{categoryDescriptions[filter]}</p></ScrollReveal>
               </div>
             </div>
           )}
