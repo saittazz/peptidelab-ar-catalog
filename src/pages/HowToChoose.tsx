@@ -7,6 +7,7 @@ import { Layout } from "@/components/Layout";
 import { DotGridHero } from "@/components/DotGridHero";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { PrimaryButton } from "@/components/PrimaryButton";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const scenarios = [
   {
@@ -148,8 +149,8 @@ const HowToChoose = () => {
       {/* Decision system */}
       <section className="py-14 md:py-20 border-b border-border">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-bold mb-2 animate-slide-in-left">¿Con cuál situación te identificás?</h2>
-          <p className="text-muted-foreground mb-10 animate-slide-in-left [animation-delay:80ms]">Encontrá tu caso y te decimos qué comprar.</p>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-2">¿Con cuál situación te identificás?</h2></ScrollReveal>
+          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10">Encontrá tu caso y te decimos qué comprar.</p></ScrollReveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {scenarios.map((s, i) => (
               <div
@@ -174,9 +175,9 @@ const HowToChoose = () => {
       {/* Primera vez */}
       <section className="py-14 md:py-20 border-b border-border">
         <div className="container">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary mb-3 animate-slide-in-left">Arrancar de cero</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-2 animate-slide-in-left [animation-delay:80ms]">¿Es tu primera vez?</h2>
-          <p className="text-muted-foreground mb-10 animate-slide-in-left [animation-delay:160ms]">Los 3 mejores productos para empezar. Sin complicaciones, sin riesgos innecesarios.</p>
+          <ScrollReveal><p className="eyebrow text-sm uppercase tracking-[0.2em] text-primary mb-3">Arrancar de cero</p></ScrollReveal>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-2">¿Es tu primera vez?</h2></ScrollReveal>
+          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10">Los 3 mejores productos para empezar. Sin complicaciones, sin riesgos innecesarios.</p></ScrollReveal>
           <div className="grid sm:grid-cols-3 gap-5">
             {starters.map((s, i) => (
               <div key={s.title} style={{ animationDelay: `${i * 100}ms` }} className="relative bg-card border border-border rounded-xl p-6 animate-slide-in-left">
@@ -197,9 +198,9 @@ const HowToChoose = () => {
       {/* Combos */}
       <section className="py-14 md:py-20 border-b border-border">
         <div className="container">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary mb-3 animate-slide-in-left">Combinaciones</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-2 animate-slide-in-left [animation-delay:80ms]">Combos que funcionan juntos</h2>
-          <p className="text-muted-foreground mb-10 animate-slide-in-left [animation-delay:160ms]">Estos pares son más efectivos que cada uno por separado.</p>
+          <ScrollReveal><p className="eyebrow text-sm uppercase tracking-[0.2em] text-primary mb-3">Combinaciones</p></ScrollReveal>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-2">Combos que funcionan juntos</h2></ScrollReveal>
+          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10">Estos pares son más efectivos que cada uno por separado.</p></ScrollReveal>
           <div className="grid md:grid-cols-2 gap-5">
             {combos.map((c, i) => (
               <div key={c.title} style={{ animationDelay: `${i * 80}ms` }} className={`bg-card border border-border rounded-xl p-6 ${i % 2 === 0 ? "animate-slide-in-left" : "animate-slide-in-right"}`}>
@@ -220,7 +221,7 @@ const HowToChoose = () => {
       {/* FAQ */}
       <section className="py-14 md:py-20 border-b border-border">
         <div className="container max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10">Preguntas frecuentes</h2>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-10">Preguntas frecuentes</h2></ScrollReveal>
           <FAQAccordion items={faq} />
         </div>
       </section>
