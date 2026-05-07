@@ -44,9 +44,36 @@ const stats = [
   { n: "24h", l: "Despacho" },
 ];
 
+const vials = [
+  { id: 1, src: '/1.png', name: 'BPC-157',     category: 'Recuperación', dotColor: 'bg-orange-400',  glowColor: 'hsl(25 100% 55% / 0.5)',  direction: 'left'  },
+  { id: 2, src: '/2.png', name: 'Tirzepatida', category: 'Performance',  dotColor: 'bg-cyan-400',    glowColor: 'hsl(192 100% 50% / 0.5)', direction: 'right' },
+  { id: 3, src: '/3.png', name: 'GHK-Cu',      category: 'Longevidad',   dotColor: 'bg-emerald-400', glowColor: 'hsl(159 100% 45% / 0.5)', direction: 'left'  },
+];
+
 const Home = () => {
   const featured = peptides.slice(0, 3);
 
+  const [vialsVisible, setVialsVisible] = useState<boolean[]>([false, false, false]);
+  const [vialsFloat, setVialsFloat] = useState(false);
+  const [hoveredVial, setHoveredVial] = useState<number | null>(null);
+
+  useEffect(() => {
+    const delays = [600, 1000, 1400];
+    const timers = delays.map((delay, i) =>
+      setTimeout(() => {
+        setVialsVisible(prev => {
+          const next = [...prev];
+          next[i] = true;
+          return next;
+        });
+      }, delay)
+    );
+    const floatTimer = setTimeout(() => setVialsFloat(true), 2200);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearTimeout(floatTimer);
+    };
+  }, []);
   return (
     <Layout>
       {/* ─── Hero ─── */}
