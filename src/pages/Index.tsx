@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Truck, FlaskConical, MessageCircle, Sparkles, Microscope, Zap, Star } from "lucide-react";
 import { Layout } from "@/components/Layout";
@@ -43,17 +44,44 @@ const stats = [
   { n: "24h", l: "Despacho" },
 ];
 
+const vials = [
+  { id: 1, src: '/1.png', name: 'BPC-157',     category: 'Recuperación', dotColor: 'bg-orange-400',  glowColor: 'hsl(25 100% 55% / 0.5)',  direction: 'left'  },
+  { id: 2, src: '/2.png', name: 'Tirzepatida', category: 'Performance',  dotColor: 'bg-cyan-400',    glowColor: 'hsl(192 100% 50% / 0.5)', direction: 'right' },
+  { id: 3, src: '/3.png', name: 'GHK-Cu',      category: 'Longevidad',   dotColor: 'bg-emerald-400', glowColor: 'hsl(159 100% 45% / 0.5)', direction: 'left'  },
+];
+
 const Home = () => {
   const featured = peptides.slice(0, 3);
 
+  const [vialsVisible, setVialsVisible] = useState<boolean[]>([false, false, false]);
+  const [vialsFloat, setVialsFloat] = useState(false);
+  const [hoveredVial, setHoveredVial] = useState<number | null>(null);
+
+  useEffect(() => {
+    const delays = [600, 1000, 1400];
+    const timers = delays.map((delay, i) =>
+      setTimeout(() => {
+        setVialsVisible(prev => {
+          const next = [...prev];
+          next[i] = true;
+          return next;
+        });
+      }, delay)
+    );
+    const floatTimer = setTimeout(() => setVialsFloat(true), 2200);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearTimeout(floatTimer);
+    };
+  }, []);
   return (
     <Layout>
       {/* ─── Hero ─── */}
       <section className="relative min-h-[100dvh] flex items-center">
         <DotGridHero />
 
-        <div className="container relative z-10 py-20 md:py-28 lg:py-36">
-          <div className="max-w-3xl lg:max-w-none">
+        <div className="container relative z-10 py-20 md:py-28 lg:py-36 lg:flex lg:items-center lg:gap-10">
+          <div className="max-w-3xl lg:max-w-none lg:flex-1">
             {/* Animated badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border/60 shimmer-badge text-xs text-muted-foreground mb-8 animate-slide-in-left">
               <Sparkles size={12} className="text-primary" />
@@ -90,6 +118,95 @@ const Home = () => {
                 <div key={s.l} className="relative" style={{ animationDelay: `${420 + i * 80}ms` }}>
                   <div className="font-mono text-3xl md:text-4xl font-bold text-gradient">{s.n}</div>
                   <div className="text-[11px] text-muted-foreground uppercase tracking-[0.18em] mt-1">{s.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right column: vials */}
+          <div
+            className="hidden lg:flex relative flex-col items-center justify-center gap-4 w-[420px] flex-shrink-0"
+            style={{ perspective: "1200px" }}
+          >
+            {/* Background orb */}
+            <div
+              className="w-80 h-80 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-3xl pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, hsl(192 100% 50% / 0.12) 0%, hsl(159 100% 45% / 0.06) 60%, transparent 100%)",
+              }}
+            />
+
+            {/* Vertical connecting line */}
+            <div
+              className="w-[2px] h-[85%] absolute left-1/2 -translate-x-1/2 top-[7%] rounded-full pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(to bottom, hsl(192 100% 50% / 0.6), hsl(159 100% 45% / 0.6))",
+              }}
+            />
+
+            {/* Top badge */}
+            <div className="shimmer-badge flex items-center gap-2 text-xs mb-2 px-3 py-1.5 rounded-full border border-border/60 relative z-10">
+              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+              Disponibles ahora
+            </div>
+
+            {/* Vials stack */}
+            <div
+              className={vialsFloat ? "animate-float relative z-10" : "relative z-10"}
+              style={{ display: "flex", flexDirection: "column", gap: "16px", alignItems: "flex-start" }}
+            >
+              {vials.map((vial, i) => (
+                <div
+                  key={vial.id}
+                  onMouseEnter={() => setHoveredVial(vial.id)}
+                  onMouseLeave={() => setHoveredVial(null)}
+                  style={{
+                    opacity: vialsVisible[i] ? 1 : 0,
+                    transform: vialsVisible[i]
+                      ? "translateX(0)"
+                      : vial.direction === "left"
+                      ? "translateX(-60px)"
+                      : "translateX(60px)",
+                    transition:
+                      "opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1)",
+                    marginLeft: i === 1 ? "32px" : i === 2 ? "16px" : "0px",
+                  }}
+                  className="relative"
+                >
+                  <div
+                    className="glass-card rounded-2xl overflow-hidden cursor-pointer"
+                    style={{
+                      opacity: hoveredVial !== null && hoveredVial !== vial.id ? 0.65 : 1,
+                      transform:
+                        hoveredVial === vial.id
+                          ? "translateY(-10px) scale(1.03)"
+                          : "translateY(0) scale(1)",
+                      boxShadow:
+                        hoveredVial === vial.id
+                          ? `0 20px 60px -10px ${vial.glowColor}`
+                          : "none",
+                      transition: "all 300ms ease",
+                      width: "200px",
+                    }}
+                  >
+                    <div className="flex items-center gap-1.5 px-3 pt-3 pb-1">
+                      <span className={`w-2 h-2 rounded-full ${vial.dotColor}`} />
+                      <span className="eyebrow text-[10px]">{vial.name}</span>
+                    </div>
+                    <img
+                      src={vial.src}
+                      alt={vial.name}
+                      className="w-full object-contain"
+                      style={{ height: "180px" }}
+                    />
+                    <div className="flex justify-center pb-3">
+                      <span className="text-[10px] text-muted-foreground uppercase tracking-widest">
+                        {vial.category}
+                      </span>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
