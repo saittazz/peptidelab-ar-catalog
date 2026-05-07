@@ -241,6 +241,36 @@ export const peptides: Peptide[] = [
     faq: baseFaq,
   },
 
+  {
+    slug: "retatrutide",
+    name: "RETATRUTIDE",
+    categories: ["Bienestar"],
+    stock: "disponible",
+    price: 299,
+    shortDescription: "Presentación 10mg. Triple agonista GIP/GLP-1/Glucagón. El upgrade del Tirzepatide. Ensayos clínicos Fase 2: 24% de pérdida de peso en 48 semanas. Suprime el apetito Y quema grasa activamente con termogénesis. 1 inyección semanal.",
+    intro: "Retatrutide es el paso siguiente al Tirzepatide — y es clínicamente superior. Si el Tirzepatide actúa sobre dos receptores a la vez (GIP + GLP-1), Retatrutide actúa sobre tres simultáneamente: suma el receptor de Glucagón. Ese tercer receptor cambia todo: en vez de solo 'comer menos', el cuerpo también 'quema más activamente'. En los ensayos clínicos de Fase 2 publicados en el New England Journal of Medicine, los participantes perdieron un promedio del 24% de su peso corporal en apenas 48 semanas — sin cirugía, sin estimulantes. Es el compuesto de pérdida de grasa más potente disponible en investigación clínica hasta la fecha.",
+    whatIs: "Retatrutide (LY3437943) es un péptido sintético desarrollado por Eli Lilly — el mismo laboratorio que creó el Tirzepatide (Mounjaro/Zepbound). Es un triple agonista que activa tres receptores simultáneamente: GLP-1 (glucagon-like peptide-1), GIP (glucose-dependent insulinotropic polypeptide) y el receptor de Glucagón. Está en Fase 3 de ensayos clínicos. A diferencia de los GLP-1 convencionales que solo reducen el apetito, Retatrutide tiene un tercer mecanismo que aumenta el gasto energético — lo que significa que el cuerpo quema más calorías en reposo además de comer menos. Presentación de 10mg para protocolos completos. 1 inyección subcutánea por semana.",
+    howActs: "Retatrutide actúa sobre tres ejes hormonales al mismo tiempo: el agonismo GLP-1 le dice al cerebro 'ya comí suficiente' — reduce el hambre, ralentiza el vaciado del estómago y mejora la secreción de insulina después de comer. El agonismo GIP mejora la función del páncreas, aumenta la sensibilidad a insulina y actúa directamente sobre el tejido graso para facilitar la lipólisis. El agonismo del receptor de Glucagón es lo que lo separa del Tirzepatide: el glucagón estimula al hígado y al tejido adiposo a quemar grasa como fuente de energía y aumenta la termogénesis — el cuerpo genera más calor quemando más calorías en reposo, incluso sin hacer nada. La combinación de los tres mecanismos produce el efecto más potente de pérdida de grasa de cualquier compuesto en investigación clínica actual.",
+    uses: [
+      "Pérdida de peso superior al Tirzepatide: 24% promedio en Fase 2 (vs. 22% del Tirzepatide)",
+      "Termogénesis activa: quema más calorías en reposo por agonismo del receptor de glucagón",
+      "Supresión profunda del apetito por doble mecanismo GLP-1 + GIP",
+      "Mejora metabólica integral: glucosa, insulina, triglicéridos, colesterol y presión arterial",
+      "Reducción selectiva de grasa visceral abdominal (la más peligrosa para la salud)",
+      "Preservación de masa muscular superior a los GLP-1 convencionales",
+      "Máxima conveniencia: 1 sola inyección subcutánea por semana",
+      "Ideal para quienes no alcanzaron el resultado deseado con Tirzepatide o Semaglutide",
+    ],
+    sideEffects: [
+      "Náuseas en el inicio del protocolo o al escalar la dosis (se resuelven en 1-2 semanas)",
+      "Reducción marcada del apetito — es el efecto buscado, pero puede ser muy pronunciado",
+      "Diarrea o constipación leve transitoria durante las primeras semanas",
+      "Posible fatiga inicial mientras el metabolismo se adapta al mayor gasto energético",
+    ],
+    protocol: { dose: "2 mg inicial, incremento gradual hasta 8-12 mg/semana según tolerancia", frequency: "1 vez por semana, mismo día", duration: "10mg: 2-5 semanas según dosis / protocolos de 12-48 semanas para resultados máximos", route: "Subcutánea (abdomen, muslo o parte posterior del brazo)" },
+    faq: baseFaq,
+  },
+
   // ANTI-ENVEJECIMIENTO
   {
     slug: "epithalon",
