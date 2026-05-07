@@ -4,6 +4,7 @@ import { Layout } from "@/components/Layout";
 import { DotGridHero } from "@/components/DotGridHero";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const useCases = [
   { icon: Dumbbell, title: "Recuperación", text: "Reparación de tejidos y reducción de tiempos de descanso." },
@@ -49,10 +50,12 @@ const Education = () => {
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container grid lg:grid-cols-2 gap-12 items-center">
           <div className="animate-slide-in-left">
-            <h2 className="text-3xl md:text-4xl font-bold mb-5">Llave y cerradura</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Imaginá que cada célula tiene cerraduras (receptores) en su superficie. Los péptidos son llaves específicas: solo encajan en la cerradura correcta y, al hacerlo, transmiten una instrucción precisa.
-            </p>
+            <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-5">Llave y cerradura</h2></ScrollReveal>
+            <ScrollReveal delay={160}>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Imaginá que cada célula tiene cerraduras (receptores) en su superficie. Los péptidos son llaves específicas: solo encajan en la cerradura correcta y, al hacerlo, transmiten una instrucción precisa.
+              </p>
+            </ScrollReveal>
             <p className="text-muted-foreground leading-relaxed">
               Esa especificidad explica por qué pueden tener efectos potentes con dosis muy pequeñas, y por qué cada péptido cumple un rol distinto en el organismo.
             </p>
@@ -91,8 +94,8 @@ const Education = () => {
       {/* Peptides vs Anabolics */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container max-w-3xl">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary mb-3">Aclaración importante</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">¿Es lo mismo que un anabólico?</h2>
+          <ScrollReveal><p className="eyebrow text-sm uppercase tracking-[0.2em] text-primary mb-3">Aclaración importante</p></ScrollReveal>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-6">¿Es lo mismo que un anabólico?</h2></ScrollReveal>
           <div className="flex items-center gap-3 bg-destructive/10 border border-destructive/30 rounded-xl px-6 py-4 mb-10">
             <span className="text-2xl font-black text-destructive">NO.</span>
             <p className="text-foreground font-medium">Los péptidos y los anabólicos son compuestos completamente distintos en origen, mecanismo y perfil de seguridad.</p>
@@ -145,11 +148,13 @@ const Education = () => {
       {/* Scientific Deep Dive */}
       <section className="py-14 md:py-20 border-t border-border bg-card/40">
         <div className="container max-w-4xl">
-          <p className="text-sm uppercase tracking-[0.2em] text-primary mb-3">Para el lector técnico</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Fundamentos científicos de los péptidos</h2>
-          <p className="text-muted-foreground leading-relaxed mb-14 max-w-2xl">
-            Una mirada más profunda sobre bioquímica, mecanismos de señalización y farmacocinética para quienes necesitan entender la base molecular detrás de cada compuesto.
-          </p>
+          <ScrollReveal><p className="eyebrow text-sm uppercase tracking-[0.2em] text-primary mb-3">Para el lector técnico</p></ScrollReveal>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-4">Fundamentos científicos de los péptidos</h2></ScrollReveal>
+          <ScrollReveal delay={160}>
+            <p className="text-muted-foreground leading-relaxed mb-14 max-w-2xl">
+              Una mirada más profunda sobre bioquímica, mecanismos de señalización y farmacocinética para quienes necesitan entender la base molecular detrás de cada compuesto.
+            </p>
+          </ScrollReveal>
 
           {/* Block 1 */}
           <div className="mb-12">
@@ -285,7 +290,7 @@ const Education = () => {
       {/* Use cases */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10 max-w-xl animate-slide-in-left">Áreas donde se utilizan</h2>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-10 max-w-xl">Áreas donde se utilizan</h2></ScrollReveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {useCases.map((u, i) => (
               <div key={u.title} style={{ animationDelay: `${i * 80}ms` }} className="bg-card border border-border rounded-xl p-6 animate-slide-in-left">
@@ -303,7 +308,7 @@ const Education = () => {
       {/* FAQ */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10">Preguntas frecuentes</h2>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-10">Preguntas frecuentes</h2></ScrollReveal>
           <FAQAccordion items={faq} />
         </div>
       </section>
@@ -311,7 +316,7 @@ const Education = () => {
       {/* Glossary */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-bold mb-10">Glosario</h2>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-10">Glosario</h2></ScrollReveal>
           <dl className="divide-y divide-border border-y border-border">
             {glossary.map((g) => (
               <div key={g.t} className="grid sm:grid-cols-[180px_1fr] gap-2 py-5">
