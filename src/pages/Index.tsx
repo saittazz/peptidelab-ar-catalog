@@ -80,8 +80,8 @@ const Home = () => {
       <section className="relative min-h-[100dvh] flex items-center">
         <DotGridHero />
 
-        <div className="container relative z-10 py-20 md:py-28 lg:py-36">
-          <div className="max-w-3xl lg:max-w-none">
+        <div className="container relative z-10 py-20 md:py-28 lg:py-36 lg:flex lg:items-center lg:gap-10">
+          <div className="max-w-3xl lg:max-w-none lg:flex-1">
             {/* Animated badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border/60 shimmer-badge text-xs text-muted-foreground mb-8 animate-slide-in-left">
               <Sparkles size={12} className="text-primary" />
