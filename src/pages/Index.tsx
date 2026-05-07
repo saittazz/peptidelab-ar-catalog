@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Truck, FlaskConical, MessageCircle, Sparkles, Microscope, Zap, Star } from "lucide-react";
 import { Layout } from "@/components/Layout";
