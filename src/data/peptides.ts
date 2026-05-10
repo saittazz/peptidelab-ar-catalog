@@ -8,6 +8,7 @@ export interface Peptide {
   stock: Stock;
   price: number;
   priceOnRequest?: boolean;
+  image?: string;
   shortDescription: string;
   intro: string;
   whatIs: string;
@@ -33,6 +34,7 @@ export const peptides: Peptide[] = [
     categories: ["Performance", "Longevidad"],
     stock: "disponible",
     price: 120,
+    image: "/images/peptides/fit-stack.png",
     shortDescription: "Blend 10mg (5mg + 5mg). La combinación más efectiva de secretagogos de GH: producción sostenida + picos agudos. Más músculo, menos grasa, mejor sueño.",
     intro: "FIT Stack es la combinación de dos péptidos que trabajan juntos para hacer que tu cuerpo produzca más Hormona de Crecimiento (GH) de forma natural. No estás metiendo hormona de afuera — le estás diciendo a tu propio cerebro: 'producí más'. Tu cuerpo ya produce GH todos los días, especialmente cuando dormís. El problema es que a partir de los 30 años, esa producción baja un 14% por década. A los 40 producís un 30% menos que a los 20. FIT Stack revierte esa caída.",
     whatIs: "FIT Stack combina CJC-1295 No DAC e Ipamorelin en un solo vial de 10mg (5mg + 5mg). Son dos péptidos que actúan sobre la misma glándula pituitaria pero por vías diferentes y complementarias, logrando una estimulación de GH más potente y natural que cualquiera de los dos por separado. A diferencia de inyectarse HGH sintética, FIT Stack estimula la producción endógena respetando los mecanismos de retroalimentación natural del cuerpo. No suprime el eje hormonal ni requiere post-ciclo.",
@@ -59,6 +61,7 @@ export const peptides: Peptide[] = [
     categories: ["Recuperación"],
     stock: "disponible",
     price: 120,
+    image: "/images/peptides/wolverine-stack.png",
     shortDescription: "Blend 20mg (10mg + 10mg). Los dos péptidos de regeneración más potentes combinados. BPC-157 cura localmente, TB-500 actúa en todo el cuerpo. Cobertura de recuperación completa.",
     intro: "El nombre viene de Wolverine (Logan, de X-Men), el mutante que se regenera instantáneamente. Es la combinación de los dos péptidos de recuperación y reparación más potentes que existen. BPC-157 cura localmente, TB-500 cura en todo el cuerpo. Juntos, cubren la regeneración completa del organismo.",
     whatIs: "El WOLVERINE STACK combina BPC-157 (Body Protection Compound-157, 10mg) y TB-500 (Thymosin Beta-4, 10mg) en un solo vial de 20mg. BPC-157 es un péptido de 15 aminoácidos que el estómago produce naturalmente con una capacidad extraordinaria de reparación tisular. TB-500 es una proteína que el cuerpo produce en casi todas las células y regula la actina, fundamental para el movimiento y estructura celular. En 2025 se publicó el primer estudio piloto en humanos confirmando la seguridad de BPC-157 IV a dosis de hasta 20mg.",
@@ -87,6 +90,7 @@ export const peptides: Peptide[] = [
     stock: "disponible",
     price: 0,
     priceOnRequest: true,
+    image: "/images/peptides/sermorelin.png",
     shortDescription: "Presentación 10mg. El secretagogo de GH con el historial clínico más largo. Aprobado por FDA (Geref). Análogo de los primeros 29 aminoácidos de la GHRH. Ideal para principiantes.",
     intro: "Sermorelin es el 'abuelo' de los secretagogos de Hormona de Crecimiento. Fue el primero en ser estudiado clínicamente y tiene la historia más larga de uso documentado. Fue aprobado por la FDA en los años 90 (bajo el nombre Geref) para el diagnóstico de deficiencia de GH en niños, y tiene décadas de uso en medicina clínica.",
     whatIs: "Sermorelin es un análogo de la GHRH (Growth Hormone Releasing Hormone) — es una copia de los primeros 29 aminoácidos de la GHRH natural del cuerpo humano (que tiene 44). Esos 29 aminoácidos son los que concentran toda la actividad biológica. Presentación de 10mg que cubre un protocolo completo de 20-30 días.",
@@ -113,6 +117,7 @@ export const peptides: Peptide[] = [
     categories: ["Performance"],
     stock: "disponible",
     price: 50,
+    image: "/images/peptides/ipamorelin.png",
     shortDescription: "Presentación 5mg. El secretagogo de GH más selectivo del mercado. Solo libera GH sin tocar cortisol, prolactina ni aldosterona. El punto de entrada perfecto para quienes quieren comenzar con péptidos.",
     intro: "Ipamorelin individual, sin el CJC-1295. Es el secretagogo de GH más selectivo y limpio que existe. Ideal para quien quiere empezar con algo simple y seguro, o para quien quiere agregar un secretagogo de GH a un protocolo existente sin sumar complejidad.",
     whatIs: "Ipamorelin es un pentapéptido sintético agonista del receptor GHS-R (Growth Hormone Secretagogue Receptor), el mismo receptor que activa la ghrelina (la 'hormona del hambre'). Presentación individual de 5mg. A diferencia de otros secretagogos como GHRP-6, Ipamorelin es extremadamente selectivo: SOLO libera GH sin efectos en otras hormonas.",
@@ -141,6 +146,7 @@ export const peptides: Peptide[] = [
     stock: "disponible",
     price: 0,
     priceOnRequest: true,
+    image: "/images/peptides/Tesamorelin.png",
     shortDescription: "Presentación 5mg. Análogo de GHRH aprobado por FDA (Egrifta). Reduce grasa visceral abdominal un 15-18% en 6 meses según estudios clínicos. Específico para grasa de la panza.",
     intro: "Tesamorelin es un análogo de la GHRH con una modificación especial: tiene un ácido trans-3-hexenoico unido al extremo, que le da mayor estabilidad y potencia. Es uno de los pocos péptidos con aprobación FDA — aprobado en 2010 bajo el nombre comercial Egrifta para reducir la grasa visceral en pacientes con HIV. Los estudios clínicos mostraron reducciones de grasa visceral del 15-18% en 6 meses.",
     whatIs: "Tesamorelin es un análogo sintético de la GHRH de 44 aminoácidos con una modificación química en el extremo amino-terminal que aumenta su estabilidad y vida media. Presentación de 5mg. La grasa visceral (la que rodea los órganos internos, la que hace que la panza sea 'dura') es metabólicamente activa y peligrosa: produce citoquinas inflamatorias que aumentan el riesgo de diabetes, enfermedades cardíacas y síndrome metabólico.",
@@ -167,6 +173,7 @@ export const peptides: Peptide[] = [
     categories: ["Bienestar"],
     stock: "disponible",
     price: 64.99,
+    image: "/images/peptides/AOD-9604.png",
     shortDescription: "Presentación 5mg. Fragmento de la HGH (aminoácidos 176-191). La herramienta de quemar grasa de la hormona de crecimiento, aislada. Sin efectos sobre glucosa ni IGF-1.",
     intro: "AOD-9604 es un fragmento de la Hormona de Crecimiento humana — específicamente los aminoácidos 176 al 191 de la HGH, la porción que retiene la capacidad de quemar grasa sin los otros efectos de la hormona completa. Pensá en la Hormona de Crecimiento como una navaja suiza con 20 herramientas: AOD-9604 es solo la herramienta de 'quemar grasa' extraída y aislada.",
     whatIs: "AOD-9604 (Anti-Obesity Drug 9604) es un péptido sintético de 16 aminoácidos correspondiente a la región C-terminal de la hormona de crecimiento humana (hGH176-191). Fue desarrollado originalmente en Australia como tratamiento para la obesidad. Presentación de 5mg. Hace una cosa y la hace bien: activar la lipólisis sin los efectos secundarios de la HGH completa.",
@@ -193,6 +200,7 @@ export const peptides: Peptide[] = [
     categories: ["Bienestar"],
     stock: "disponible",
     price: 75,
+    image: "/images/peptides/5-AMINO-1MQ.png",
     shortDescription: "Presentación 10mg. Inhibidor de NNMT que reprograma el metabolismo a nivel celular: aumenta NAD+, mejora sensibilidad a insulina y convierte grasa blanca en grasa beige termogénica.",
     intro: "5-Amino-1MQ es un inhibidor de la enzima NNMT (Nicotinamide N-Methyltransferase). Es el compuesto 'inteligente' de quema de grasa — no quema grasa directamente, sino que reprograma el metabolismo para que sea más eficiente quemándola. Actúa en las causas fundamentales del almacenamiento de grasa.",
     whatIs: "5-Amino-1MQ es una pequeña molécula inhibidora de la enzima NNMT (Nicotinamida N-Metiltransferasa). El NNMT sobreactivado (por mala dieta, sedentarismo o envejecimiento) promueve almacenamiento de grasa y resistencia a insulina — es como un guardián que le dice al cuerpo 'guardá todo, no quemés nada'. Al inhibirlo, se desbloquea el potencial metabólico de las células. Presentación de 10mg.",
@@ -220,6 +228,7 @@ export const peptides: Peptide[] = [
     stock: "disponible",
     price: 0,
     priceOnRequest: true,
+    image: "/images/peptides/Tirzepatide.png",
     shortDescription: "T-10 (10mg) / T-30 (30mg). Agonista dual GIP/GLP-1. Principio activo de Mounjaro y Zepbound (FDA). Pérdida de peso promedio del 22% en ensayos clínicos. 1 inyección semanal.",
     intro: "Tirzepatide es el principio activo de Mounjaro y Zepbound — medicamentos aprobados por la FDA para diabetes tipo 2 y obesidad. Es un dual agonista que actúa sobre dos receptores simultáneamente: GLP-1 y GIP. En ensayos clínicos logró una pérdida de peso promedio del 22% en 72 semanas, siendo el compuesto con aprobación FDA más efectivo para pérdida de peso hasta la fecha.",
     whatIs: "Tirzepatide es un péptido sintético de 39 aminoácidos que actúa como agonista simultáneo de los receptores GLP-1 (glucagon-like peptide-1) y GIP (glucose-dependent insulinotropic polypeptide). Disponible en presentación T-10 (10mg) y T-30 (30mg). Inyección subcutánea solo 1 vez por semana. El intestino produce GLP-1 y GIP cuando comés, diciéndole al cerebro 'estamos satisfechos' — en personas con sobrepeso estas señales están debilitadas.",
@@ -247,6 +256,7 @@ export const peptides: Peptide[] = [
     categories: ["Bienestar"],
     stock: "disponible",
     price: 299,
+    image: "/images/peptides/Retatrutide.png",
     shortDescription: "Presentación 10mg. Triple agonista GIP/GLP-1/Glucagón. El upgrade del Tirzepatide. Ensayos clínicos Fase 2: 24% de pérdida de peso en 48 semanas. Suprime el apetito Y quema grasa activamente con termogénesis. 1 inyección semanal.",
     intro: "Retatrutide es el paso siguiente al Tirzepatide — y es clínicamente superior. Si el Tirzepatide actúa sobre dos receptores a la vez (GIP + GLP-1), Retatrutide actúa sobre tres simultáneamente: suma el receptor de Glucagón. Ese tercer receptor cambia todo: en vez de solo 'comer menos', el cuerpo también 'quema más activamente'. En los ensayos clínicos de Fase 2 publicados en el New England Journal of Medicine, los participantes perdieron un promedio del 24% de su peso corporal en apenas 48 semanas — sin cirugía, sin estimulantes. Es el compuesto de pérdida de grasa más potente disponible en investigación clínica hasta la fecha.",
     whatIs: "Retatrutide (LY3437943) es un péptido sintético desarrollado por Eli Lilly — el mismo laboratorio que creó el Tirzepatide (Mounjaro/Zepbound). Es un triple agonista que activa tres receptores simultáneamente: GLP-1 (glucagon-like peptide-1), GIP (glucose-dependent insulinotropic polypeptide) y el receptor de Glucagón. Está en Fase 3 de ensayos clínicos. A diferencia de los GLP-1 convencionales que solo reducen el apetito, Retatrutide tiene un tercer mecanismo que aumenta el gasto energético — lo que significa que el cuerpo quema más calorías en reposo además de comer menos. Presentación de 10mg para protocolos completos. 1 inyección subcutánea por semana.",
@@ -278,6 +288,7 @@ export const peptides: Peptide[] = [
     categories: ["Longevidad"],
     stock: "disponible",
     price: 69.99,
+    image: "/images/peptides/Epithalon.png",
     shortDescription: "Presentación 10mg. Tetrapéptido (Ala-Glu-Asp-Gly) desarrollado por el Dr. Khavinson. Activa la telomerasa. El péptido anti-envejecimiento con más investigación publicada. 2-3 ciclos al año.",
     intro: "Epithalon (Epitalon) es un tetrapéptido sintético (4 aminoácidos: Ala-Glu-Asp-Gly) desarrollado por el Dr. Vladimir Khavinson del Instituto de Bioregulación y Gerontología de San Petersburgo, con más de 20 años de investigación publicada. Es considerado el péptido anti-envejecimiento más potente por una razón concreta: activa la telomerasa.",
     whatIs: "Para entender Epithalon, hay que entender los telómeros. En la punta de cada cromosoma hay un 'capuchón' protector llamado telómero — como el plástico en la punta de los cordones de zapatillas que evita que se deshilachen. Cada vez que una célula se divide, el telómero se acorta. Cuando se acorta demasiado, la célula ya no puede dividirse correctamente: envejece y muere. Esto es, literalmente, el mecanismo del envejecimiento a nivel celular. Presentación de 10mg, suficiente para un ciclo completo.",
@@ -305,6 +316,7 @@ export const peptides: Peptide[] = [
     stock: "disponible",
     price: 0,
     priceOnRequest: true,
+    image: "/images/peptides/Nad+.png",
     shortDescription: "Presentación 1,000mg. Coenzima esencial en más de 500 reacciones enzimáticas. Los niveles caen 50% entre los 20 y los 50 años. Energía celular, reparación de ADN y activación de sirtuinas.",
     intro: "NAD+ (Nicotinamide Adenine Dinucleotide) es una coenzima que existe en literalmente cada célula del cuerpo. Es esencial para más de 500 reacciones enzimáticas. Sin NAD+, las células no pueden producir energía, reparar ADN, ni mantener la comunicación celular. Los niveles de NAD+ caen drásticamente con la edad — a los 50 tenés aproximadamente la mitad del NAD+ que tenías a los 20. Esa caída está directamente asociada con el deterioro que llamamos 'envejecimiento'.",
     whatIs: "NAD+ es una coenzima (dinucleótido de nicotinamida y adenina) presente en todas las células del organismo. Actúa como transportador de electrones en procesos metabólicos clave y es el sustrato esencial para enzimas de reparación de ADN (PARP) y las sirtuinas, conocidas como las 'proteínas de la longevidad'. Presentación de 1,000mg para protocolos de reposición.",

@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { Search, X, SlidersHorizontal } from "lucide-react";
+import { Search, X, SlidersHorizontal, LayoutGrid, List } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { DotGridHero } from "@/components/DotGridHero";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { CatalogBanner } from "@/components/CatalogBanner";
 import { categories, peptides, type Category } from "@/data/peptides";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,9 @@ const categoryDescriptions: Record<string, string> = {
 const Catalog = () => {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<string>("Todos");
+  const [viewMode, setViewMode] = useState<"grid" | "list">(() =>
+    window.innerWidth < 768 ? "list" : "grid"
+  );
 
   const filtered = useMemo(() => {
     return peptides.filter((p) => {
@@ -32,16 +36,19 @@ const Catalog = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="relative py-20 border-b border-border/40 overflow-hidden">
+      <section className="relative py-12 border-b border-border/40 overflow-hidden">
         <DotGridHero />
         <div className="container relative z-10">
           <p className="eyebrow mb-3 animate-fade-in">Catálogo</p>
-          <h1 className="text-4xl md:text-6xl font-bold mb-5 animate-fade-in [animation-delay:60ms]">
+          <h1 className="text-4xl md:text-5xl font-bold mb-5 animate-fade-in [animation-delay:60ms]">
             Todos nuestros <span className="text-gradient">péptidos</span>
           </h1>
-          <p className="text-muted-foreground text-lg max-w-xl leading-relaxed animate-fade-in [animation-delay:120ms]">
+          <p className="text-muted-foreground text-lg max-w-xl leading-relaxed mb-8 animate-fade-in [animation-delay:120ms]">
             Explorá la selección completa. Cada ficha incluye protocolo de referencia, usos reportados y precauciones.
           </p>
+          <div className="animate-fade-in [animation-delay:180ms]">
+            <CatalogBanner />
+          </div>
         </div>
       </section>
 
@@ -99,7 +106,7 @@ const Catalog = () => {
             </div>
           )}
 
-          {/* Results count */}
+          {/* Results count + view toggle */}
           <div className="flex items-center gap-2 mb-6 text-sm text-muted-foreground animate-fade-in">
             <span className="font-mono text-foreground font-semibold">{filtered.length}</span>
             {filtered.length === 1 ? "resultado" : "resultados"}
@@ -111,6 +118,28 @@ const Catalog = () => {
                 Limpiar filtros
               </button>
             )}
+            <div className="ml-auto flex items-center gap-0.5 border border-border/60 rounded-lg p-0.5">
+              <button
+                onClick={() => setViewMode("grid")}
+                title="Vista cuadrícula"
+                className={cn(
+                  "p-1.5 rounded-md transition-colors",
+                  viewMode === "grid" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <LayoutGrid size={15} />
+              </button>
+              <button
+                onClick={() => setViewMode("list")}
+                title="Vista listado"
+                className={cn(
+                  "p-1.5 rounded-md transition-colors",
+                  viewMode === "list" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                <List size={15} />
+              </button>
+            </div>
           </div>
 
           {/* Grid */}
@@ -122,10 +151,10 @@ const Catalog = () => {
               </button>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className={viewMode === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 gap-5" : "flex flex-col gap-3"}>
               {filtered.map((p, i) => (
                 <div key={p.slug} style={{ animationDelay: `${i * 60}ms` }} className="animate-fade-in-up">
-                  <ProductCard p={p} />
+                  <ProductCard p={p} viewMode={viewMode} />
                 </div>
               ))}
             </div>
