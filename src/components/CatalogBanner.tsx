@@ -86,24 +86,16 @@ export const CatalogBanner = () => {
         </div>
       ))}
 
-      {/* Prev / Next */}
-      <button
-        onClick={prev}
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-background/50 border border-border/50 text-muted-foreground hover:text-foreground hover:bg-background/80 backdrop-blur-sm transition-all"
-        aria-label="Anterior"
-      >
-        <ChevronLeft size={18} />
-      </button>
-      <button
-        onClick={next}
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-background/50 border border-border/50 text-muted-foreground hover:text-foreground hover:bg-background/80 backdrop-blur-sm transition-all"
-        aria-label="Siguiente"
-      >
-        <ChevronRight size={18} />
-      </button>
+      {/* Controls: prev + dots + next — all in one row at the bottom */}
+      <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
+        <button
+          onClick={prev}
+          className="p-1.5 rounded-full bg-background/50 border border-border/50 text-muted-foreground hover:text-foreground hover:bg-background/80 backdrop-blur-sm transition-all"
+          aria-label="Anterior"
+        >
+          <ChevronLeft size={15} />
+        </button>
 
-      {/* Dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -117,6 +109,14 @@ export const CatalogBanner = () => {
             aria-label={`Slide ${i + 1}`}
           />
         ))}
+
+        <button
+          onClick={next}
+          className="p-1.5 rounded-full bg-background/50 border border-border/50 text-muted-foreground hover:text-foreground hover:bg-background/80 backdrop-blur-sm transition-all"
+          aria-label="Siguiente"
+        >
+          <ChevronRight size={15} />
+        </button>
       </div>
     </div>
   );
