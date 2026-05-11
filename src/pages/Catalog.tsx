@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, X, SlidersHorizontal, LayoutGrid, List } from "lucide-react";
+import { Search, X, SlidersHorizontal, LayoutGrid, List, ArrowUpDown } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { DotGridHero } from "@/components/DotGridHero";
@@ -19,17 +19,45 @@ const categoryDescriptions: Record<string, string> = {
 const Catalog = () => {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<string>("Todos");
+  const [sort, setSort] = useState<"default" | "stock" | "price-desc" | "price-asc">("default");
   const [viewMode, setViewMode] = useState<"grid" | "list">(() =>
     window.innerWidth < 768 ? "list" : "grid"
   );
 
+  const stockOrder = { disponible: 0, ultimas: 1, "sin-stock": 2 };
+
   const filtered = useMemo(() => {
-    return peptides.filter((p) => {
+    const list = peptides.filter((p) => {
       const matchQ = q ? (p.name + " " + p.shortDescription).toLowerCase().includes(q.toLowerCase()) : true;
       const matchC = filter === "Todos" ? true : p.categories.includes(filter as Category);
       return matchQ && matchC;
     });
-  }, [q, filter]);
+
+    if (sort === "stock") {
+      return [...list].sort((a, b) => {
+        const aInStock = !a.priceOnRequest ? 0 : 1;
+        const bInStock = !b.priceOnRequest ? 0 : 1;
+        if (aInStock !== bInStock) return aInStock - bInStock;
+        if (!a.priceOnRequest && !b.priceOnRequest) return b.price - a.price;
+        return stockOrder[a.stock] - stockOrder[b.stock];
+      });
+    }
+    if (sort === "price-desc") {
+      return [...list].sort((a, b) => {
+        if (a.priceOnRequest && !b.priceOnRequest) return 1;
+        if (!a.priceOnRequest && b.priceOnRequest) return -1;
+        return b.price - a.price;
+      });
+    }
+    if (sort === "price-asc") {
+      return [...list].sort((a, b) => {
+        if (a.priceOnRequest && !b.priceOnRequest) return 1;
+        if (!a.priceOnRequest && b.priceOnRequest) return -1;
+        return a.price - b.price;
+      });
+    }
+    return list;
+  }, [q, filter, sort]);
 
   const chips = ["Todos", ...categories];
 
@@ -106,7 +134,7 @@ const Catalog = () => {
             </div>
           )}
 
-          {/* Results count + view toggle */}
+          {/* Results count + sort + view toggle */}
           <div className="flex items-center gap-2 mb-6 text-sm text-muted-foreground animate-fade-in">
             <span className="font-mono text-foreground font-semibold">{filtered.length}</span>
             {filtered.length === 1 ? "resultado" : "resultados"}
@@ -118,27 +146,47 @@ const Catalog = () => {
                 Limpiar filtros
               </button>
             )}
-            <div className="ml-auto flex items-center gap-0.5 border border-border/60 rounded-lg p-0.5">
-              <button
-                onClick={() => setViewMode("grid")}
-                title="Vista cuadrícula"
-                className={cn(
-                  "p-1.5 rounded-md transition-colors",
-                  viewMode === "grid" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <LayoutGrid size={15} />
-              </button>
-              <button
-                onClick={() => setViewMode("list")}
-                title="Vista listado"
-                className={cn(
-                  "p-1.5 rounded-md transition-colors",
-                  viewMode === "list" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <List size={15} />
-              </button>
+            <div className="ml-auto flex items-center gap-2">
+              {/* Sort select */}
+              <div className="relative flex items-center">
+                <ArrowUpDown size={12} className="absolute left-2.5 text-muted-foreground pointer-events-none" />
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as typeof sort)}
+                  className="appearance-none bg-card border border-border/60 rounded-lg pl-7 pr-7 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary/60 cursor-pointer hover:border-primary/30 transition-colors"
+                >
+                  <option value="default">Orden por defecto</option>
+                  <option value="stock">En Stock primero</option>
+                  <option value="price-desc">Precio: Mayor a menor</option>
+                  <option value="price-asc">Precio: Menor a mayor</option>
+                </select>
+                <svg className="absolute right-2 pointer-events-none text-muted-foreground" width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+                  <path d="M5 7L1 3h8L5 7z" />
+                </svg>
+              </div>
+              {/* View toggle */}
+              <div className="flex items-center gap-0.5 border border-border/60 rounded-lg p-0.5">
+                <button
+                  onClick={() => setViewMode("grid")}
+                  title="Vista cuadrícula"
+                  className={cn(
+                    "p-1.5 rounded-md transition-colors",
+                    viewMode === "grid" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <LayoutGrid size={15} />
+                </button>
+                <button
+                  onClick={() => setViewMode("list")}
+                  title="Vista listado"
+                  className={cn(
+                    "p-1.5 rounded-md transition-colors",
+                    viewMode === "list" ? "bg-primary/20 text-primary" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  <List size={15} />
+                </button>
+              </div>
             </div>
           </div>
 

@@ -24,7 +24,11 @@ const PeptideDetail = () => {
   }
 
   const related = peptides.filter((x) => x.slug !== p.slug).slice(0, 3);
-  const waMsg = encodeURIComponent(`Hola, me interesa ${p.name} (${formatARS(p.price)}).`);
+  const waMsg = encodeURIComponent(
+    p.priceOnRequest
+      ? `Hola, me interesa ${p.name}. ¿Pueden confirmar precio y disponibilidad?`
+      : `Hola, me interesa ${p.name} (${formatARS(p.price)}).`
+  );
 
   return (
     <Layout>
@@ -130,9 +134,14 @@ const PeptideDetail = () => {
 
                 <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">Precio</div>
                 <div className="font-mono text-4xl font-bold mb-1">{formatARS(p.price)}</div>
-                <div className="text-xs text-muted-foreground mb-7">
-                  {p.priceOnRequest ? "Consultá disponibilidad y precio" : "ARS · sin cargos ocultos"}
+                <div className={`text-xs text-muted-foreground ${p.orderWithDelay ? "mb-2" : "mb-7"}`}>
+                  {p.priceOnRequest ? "Consultá disponibilidad y precio" : "USD · sin cargos ocultos"}
                 </div>
+                {p.orderWithDelay && (
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400/90 bg-amber-400/10 border border-amber-400/20 rounded-lg px-3 py-1.5 mb-7">
+                    <span>⏳</span> Se puede pedir con demora
+                  </div>
+                )}
 
                 <div className="space-y-3">
                   <a

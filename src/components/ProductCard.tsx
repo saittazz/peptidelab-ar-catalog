@@ -22,20 +22,14 @@ export const ProductCard = ({ p, viewMode = "grid" }: { p: Peptide; viewMode?: "
           to={`/catalogo/${p.slug}`}
           className="group flex flex-row bg-card rounded-[calc(0.75rem-1px)] overflow-hidden"
         >
-          {/* Small image strip */}
+          {/* Category accent strip */}
           <div className={`relative w-20 sm:w-28 shrink-0 bg-gradient-to-br ${gradientClass} flex items-center justify-center overflow-hidden`}>
-            {p.image ? (
-              <img src={p.image} alt={p.name} className="absolute inset-0 w-full h-full object-cover" />
-            ) : (
-              <>
-                <div className="absolute inset-0 dot-grid-sm opacity-50" />
-                <div className="relative flex items-center justify-center">
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 backdrop-blur-sm grid place-items-center">
-                    <FlaskConical size={18} className="text-white/50" />
-                  </div>
-                </div>
-              </>
-            )}
+            <div className="absolute inset-0 dot-grid-sm opacity-50" />
+            <div className="relative flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 backdrop-blur-sm grid place-items-center">
+                <FlaskConical size={18} className="text-white/50" />
+              </div>
+            </div>
           </div>
 
           {/* Content */}
@@ -63,7 +57,12 @@ export const ProductCard = ({ p, viewMode = "grid" }: { p: Peptide; viewMode?: "
             </p>
 
             <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-border/60">
-              <div className="font-mono text-sm font-bold text-foreground">{formatARS(p.price)}</div>
+              <div>
+                <div className="font-mono text-sm font-bold text-foreground">{formatARS(p.price)}</div>
+                {p.orderWithDelay && (
+                  <div className="text-[9px] uppercase tracking-widest text-amber-400/80 font-semibold mt-0.5">Con demora</div>
+                )}
+              </div>
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:gap-2 transition-all duration-300">
                 Ver ficha <ArrowRight size={12} />
               </span>
@@ -124,6 +123,9 @@ export const ProductCard = ({ p, viewMode = "grid" }: { p: Peptide; viewMode?: "
           <div>
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-0.5">Precio</div>
             <div className="font-mono text-lg font-bold text-foreground">{formatARS(p.price)}</div>
+            {p.orderWithDelay && (
+              <div className="text-[9px] uppercase tracking-widest text-amber-400/80 font-semibold mt-0.5">Con demora</div>
+            )}
           </div>
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all duration-300">
             Ver ficha <ArrowRight size={14} />
