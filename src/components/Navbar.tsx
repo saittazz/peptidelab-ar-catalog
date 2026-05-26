@@ -7,6 +7,7 @@ import { PrimaryButton } from "./PrimaryButton";
 const links = [
   { to: "/", label: "Inicio" },
   { to: "/catalogo", label: "Catálogo" },
+  { to: "/calculadora", label: "Calculadora" },
   { to: "/como-elegir", label: "Guía de elección" },
   { to: "/que-son-los-peptidos", label: "Educación" },
   { to: "/contacto", label: "Contacto" },

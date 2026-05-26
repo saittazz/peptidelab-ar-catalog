@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { CheckCircle2, AlertTriangle, MessageCircle, ArrowLeft, ShieldAlert, FlaskConical, Info } from "lucide-react";
+import { CheckCircle2, AlertTriangle, MessageCircle, ArrowLeft, ShieldAlert, FlaskConical, Info, Syringe, ExternalLink } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { peptides } from "@/data/peptides";
 import { FAQAccordion } from "@/components/FAQAccordion";
@@ -108,6 +108,55 @@ const PeptideDetail = () => {
                     </tbody>
                   </table>
                 </div>
+                {p.protocol.notes && (
+                  <div className="mt-4 p-4 rounded-xl border border-warning/30 bg-warning/[0.05] flex gap-3">
+                    <ShieldAlert size={16} className="text-warning shrink-0 mt-0.5" />
+                    <p className="text-[0.82rem] text-muted-foreground leading-relaxed">{p.protocol.notes}</p>
+                  </div>
+                )}
+                {p.protocol.studies && p.protocol.studies.length > 0 && (
+                  <div className="mt-4">
+                    <p className="text-[0.78rem] font-semibold uppercase tracking-wider text-muted-foreground mb-2">Referencias cientificas</p>
+                    <ul className="space-y-1.5">
+                      {p.protocol.studies.map((s) => (
+                        <li key={s.url}>
+                          <a href={s.url} target="_blank" rel="noreferrer" className="text-[0.82rem] text-primary hover:underline leading-relaxed">
+                            {s.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {p.protocol.syringes && p.protocol.syringes.length > 0 && (
+                  <div className="mt-6">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Syringe size={14} className="text-muted-foreground" />
+                      <p className="text-[0.78rem] font-semibold uppercase tracking-wider text-muted-foreground">Jeringas recomendadas</p>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {p.protocol.syringes.map((s) => (
+                        <div key={s.url} className="border border-border/60 rounded-xl bg-card/50 p-4 flex flex-col gap-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <span className="text-[0.7rem] font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-full">{s.volume}</span>
+                              <p className="text-[0.88rem] font-semibold mt-1.5 leading-snug">{s.name}</p>
+                            </div>
+                          </div>
+                          <p className="text-[0.8rem] text-muted-foreground leading-relaxed">{s.when}</p>
+                          <a
+                            href={s.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-primary hover:underline mt-auto"
+                          >
+                            Ver en Mercado Libre <ExternalLink size={11} />
+                          </a>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </Section>
 
               <Section title="Preguntas frecuentes">

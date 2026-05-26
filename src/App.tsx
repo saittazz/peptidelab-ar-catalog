@@ -9,6 +9,7 @@ import PeptideDetail from "./pages/PeptideDetail.tsx";
 import Education from "./pages/Education.tsx";
 import HowToChoose from "./pages/HowToChoose.tsx";
 import Contact from "./pages/Contact.tsx";
+import Calculator from "./pages/Calculator.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
 
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/que-son-los-peptidos" element={<Education />} />
           <Route path="/como-elegir" element={<HowToChoose />} />
           <Route path="/contacto" element={<Contact />} />
+          <Route path="/calculadora" element={<Calculator />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

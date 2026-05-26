@@ -16,7 +16,7 @@ export interface Peptide {
   howActs: string;
   uses: string[];
   sideEffects: string[];
-  protocol: { dose: string; frequency: string; duration: string; route: string };
+  protocol: { dose: string; frequency: string; duration: string; route: string; notes?: string; studies?: { title: string; url: string }[]; syringes?: { name: string; url: string; volume: string; when: string }[] };
   faq: { q: string; a: string }[];
 }
 
@@ -52,7 +52,32 @@ export const peptides: Peptide[] = [
       "Retención de agua transitoria en las primeras semanas",
       "Posibles sueños vívidos (efecto del aumento de GH nocturna)",
     ],
-    protocol: { dose: "CJC-1295: 100 mcg + Ipamorelin: 100 mcg", frequency: "1-2 veces al día (mañana en ayunas y/o antes de dormir)", duration: "20-25 días por vial", route: "Subcutánea" },
+    protocol: {
+      dose: "Conservadora (sem. 1-2): 100 mcg de cada componente. Estandar (sem. 3+): 200 mcg de cada componente. Alta: 300 mcg de cada componente. El vial es 1:1 -- CJC e Ipa siempre se dosifican igual. La literatura especializada reporta 200 mcg por componente como la dosis mas frecuentemente utilizada.",
+      frequency: "1-2 veces al dia: manana en ayunas y/o 30 minutos antes de dormir (siempre en ayunas — la insulina bloquea la liberacion de GH).",
+      duration: "20-25 dias por vial a 1 inyeccion/dia. 10-12 dias a 2 inyecciones/dia. Ciclos tipicos: 8-12 semanas on, 4 semanas off.",
+      route: "Subcutanea (jeringa de insulina 27-31G). Abdomen lateral al ombligo o muslo anterior. Rotar sitio en cada inyeccion.",
+      notes: "PROTOCOLO DE REFERENCIA — La informacion sobre dosis, frecuencia y duracion presentada en esta tabla es de caracter exclusivamente informativo, compilada a partir de literatura cientifica publicada y fuentes especializadas disponibles en internet. NO constituye prescripcion medica ni recomendacion terapeutica. Cada persona tiene una condicion de salud unica que puede modificar las dosis adecuadas. CONSULTE SIEMPRE CON UN PROFESIONAL DE LA SALUD calificado antes de iniciar cualquier protocolo de peptidos inyectables. Contraindicado en embarazo, lactancia, acromegalia, cancer activo y resistencia severa a la insulina no controlada.",
+      studies: [
+        { title: "Prolonged stimulation of GH and IGF-I secretion by CJC-1295 in healthy adults — Teichman et al., J Clin Endocrinol Metab (2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16352683/" },
+        { title: "Ipamorelin, the first selective growth hormone secretagogue — Raun et al., Eur J Endocrinol (1998)", url: "https://pubmed.ncbi.nlm.nih.gov/9849822/" },
+        { title: "The Safety and Efficacy of Growth Hormone Secretagogues — Sigalos & Pastuszak, Sex Med Rev (2018)", url: "https://pubmed.ncbi.nlm.nih.gov/29546054/" },
+      ],
+      syringes: [
+        {
+          name: "BD Ultra-Fine 0.5ml — Aguja 31G 6mm (caja x100u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-05ml-aguja-31-g-6mm-100u/p/MLA23350872",
+          volume: "0.5 ml",
+          when: "La opcion correcta para este protocolo. A concentracion estandar (2ml de agua en vial 10mg = 2,500 mcg de cada componente por ml), 100 mcg de CJC + 100 mcg de Ipa = 200 mcg totales = apenas 0.04ml. El barril de 0.5ml con graduaciones cada 0.01ml permite medir esa dosis con precision. Menos espacio muerto que la de 1ml = menos desperdicio de peptido.",
+        },
+        {
+          name: "BD Ultra-Fine 1ml — Aguja 31G 6mm (caja x50u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-1ml-aguja-31-g-6mm-50u/up/MLAU152011225",
+          volume: "1 ml",
+          when: "Util si se reconstituye el vial con poco agua (concentracion baja) o si se apilan otros peptidos en la misma jeringa y el volumen total supera 0.5ml. Para el protocolo estandar del FIT STACK, la de 0.5ml es suficiente.",
+        },
+      ],
+    },
     faq: baseFaq,
   },
   {
@@ -80,7 +105,33 @@ export const peptides: Peptide[] = [
       "Sensación de calor local transitoria",
       "Posible fatiga inicial mientras el cuerpo se adapta",
     ],
-    protocol: { dose: "250-500 mcg de cada péptido", frequency: "1-2 veces al día (lesión activa) o 1 vez al día (mantenimiento)", duration: "20-40 días por vial según dosis", route: "Subcutánea (preferentemente cerca de la lesión para BPC-157)" },
+    protocol: {
+      dose: "Conservadora (prevencion): 250 mcg de cada componente. Estandar (lesion moderada): 500 mcg de cada componente. Alta (lesion aguda severa): 750 mcg de cada componente. Ambos pueden cargarse en la misma jeringa. La literatura especializada reporta 500 mcg por componente como la dosis mas frecuentemente utilizada.",
+      frequency: "Fase aguda: 2 veces al dia (manana y noche). Mantenimiento: 1 vez al dia. Para prevencion sin lesion: 5 dias on / 2 dias off.",
+      duration: "Vial 20mg: 20-40 dias segun dosis. Lesion aguda: protocolo de 4-6 semanas. Prevencion o mantenimiento: 8-12 semanas con descanso de 4 semanas.",
+      route: "Subcutanea (jeringa 27-31G). BPC-157: lo mas cerca posible de la zona lesionada para efecto local potenciado. TB-500: abdomen o muslo (actua sistemicamente, la ubicacion es menos critica). Rotar sitios.",
+      notes: "PROTOCOLO DE REFERENCIA — La informacion sobre dosis, frecuencia y duracion presentada en esta tabla es de caracter exclusivamente informativo, compilada a partir de literatura cientifica publicada y fuentes especializadas disponibles en internet. NO constituye prescripcion medica ni recomendacion terapeutica. Cada persona tiene una condicion de salud unica que puede modificar las dosis adecuadas. CONSULTE SIEMPRE CON UN PROFESIONAL DE LA SALUD calificado antes de iniciar cualquier protocolo de peptidos inyectables. Contraindicado en embarazo, lactancia, e historial de cancer activo o reciente (por el efecto pro-angiogenico de BPC-157 que podria estimular vasculatura tumoral). En caso de duda, consultar con un oncologo.",
+      studies: [
+        { title: "Brain-gut Axis and Pentadecapeptide BPC 157: Theoretical and Practical Implications — Sikiric et al., Curr Neuropharmacol (2016)", url: "https://pubmed.ncbi.nlm.nih.gov/26813123/" },
+        { title: "BPC-157 as potential treatment for coronavirus disease COVID-19 and SARS-CoV-2 — Sikiric et al., Front Pharmacol (2020)", url: "https://pubmed.ncbi.nlm.nih.gov/33013408/" },
+        { title: "Advances in the basic and clinical applications of thymosin beta-4 — Goldstein & Kleinman, Ann N Y Acad Sci (2010)", url: "https://pubmed.ncbi.nlm.nih.gov/19040525/" },
+        { title: "Thymosin beta-4 in inflammation and fibrosis: just an anti-inflammatory mediator? — Morita & Bhatt, Fibrogenesis Tissue Repair (2013)", url: "https://pubmed.ncbi.nlm.nih.gov/23557421/" },
+      ],
+      syringes: [
+        {
+          name: "BD Ultra-Fine 0.5ml — Aguja 31G 6mm (caja x100u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-05ml-aguja-31-g-6mm-100u/p/MLA23350872",
+          volume: "0.5 ml",
+          when: "Ideal para dosis estandar. A concentracion estandar (2ml de agua en vial 20mg = 10,000 mcg/ml de la mezcla, o 5,000 mcg/ml por componente), 250 mcg de cada uno = 500 mcg totales = 0.05ml. Incluso a dosis alta (500 mcg cada uno = 1,000 mcg totales = 0.1ml) entra con precision en el barril de 0.5ml.",
+        },
+        {
+          name: "BD Ultra-Fine 1ml — Aguja 31G 6mm (caja x50u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-1ml-aguja-31-g-6mm-50u/up/MLAU152011225",
+          volume: "1 ml",
+          when: "Util si se apilan peptidos adicionales (BPC-157 + TB-500 + otro como GHK-Cu o KPV) en la misma jeringa y el volumen total supera 0.5ml. Tambien conveniente si se prefiere reconstituir con menos agua para tener un volumen de inyeccion manejable a dosis altas.",
+        },
+      ],
+    },
     faq: baseFaq,
   },
   {
@@ -286,7 +337,32 @@ export const peptides: Peptide[] = [
       "Diarrea o constipación leve transitoria durante las primeras semanas",
       "Posible fatiga inicial mientras el metabolismo se adapta al mayor gasto energético",
     ],
-    protocol: { dose: "2 mg inicial, incremento gradual hasta 8-12 mg/semana según tolerancia", frequency: "1 vez por semana, mismo día", duration: "10mg: 2-5 semanas según dosis / protocolos de 12-48 semanas para resultados máximos", route: "Subcutánea (abdomen, muslo o parte posterior del brazo)" },
+    protocol: {
+      dose: "Conservadora (inicio obligatorio, sem. 1-4): 2-4 mg/semana. Estandar (meseta funcional, sem. 5-8): 4-6 mg/semana. Alta (mantenimiento, sem. 9+): 8-12 mg/semana segun tolerancia. No saltear etapas -- la escalada lenta define la tolerancia gastrointestinal. Los ensayos clinicos Fase 2 (NEJM 2023) reportan 8 mg/semana como la dosis con mayor eficacia documentada.",
+      frequency: "1 inyeccion por semana. Mismo dia y horario cada semana (ej: todos los lunes por la manana). La consistencia en el ritmo semanal mejora la tolerancia.",
+      duration: "Vial 10mg: 2-5 semanas segun dosis de escalada. Para resultados clinicamente significativos: protocolos de 24-48 semanas continuos (maxima perdida de grasa en ensayos Fase 2: semana 48). Mantenimiento indefinido posible bajo supervision medica.",
+      route: "Subcutanea: abdomen (zona lateral al ombligo), muslo anterior o parte posterior del brazo. Rotar sitio cada semana. Evitar inyectar en la misma zona varias semanas seguidas. Temperatura ambiente antes de inyectar (sacar de heladera 15-20 min antes).",
+      notes: "PROTOCOLO DE REFERENCIA — La informacion sobre dosis, frecuencia y duracion presentada en esta tabla es de caracter exclusivamente informativo, compilada a partir de literatura cientifica publicada y fuentes especializadas disponibles en internet. Retatrutide se encuentra actualmente en Fase 3 de ensayos clinicos — NO tiene aprobacion regulatoria final (FDA/ANMAT) al momento de esta publicacion. NO constituye prescripcion medica ni recomendacion terapeutica. CONSULTE SIEMPRE CON UN PROFESIONAL DE LA SALUD calificado antes de iniciar cualquier protocolo. Contraindicado en embarazo, lactancia, historial personal o familiar de carcinoma medular de tiroides (CMT), sindrome de neoplasia endocrina multiple tipo 2 (NEM-2), pancreatitis activa o recurrente y enfermedad renal o hepatica severa.",
+      studies: [
+        { title: "Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial — Jastreboff et al., N Engl J Med (2023)", url: "https://www.nejm.org/doi/full/10.1056/NEJMoa2301972" },
+        { title: "Retatrutide in type 2 diabetes and obesity — Phase 2b results — Hartman et al., Lancet (2023)", url: "https://pubmed.ncbi.nlm.nih.gov/37385276/" },
+        { title: "GIP and GLP-1 as endocrine network: dual and triple agonists — Finan et al., Sci Transl Med (2015)", url: "https://pubmed.ncbi.nlm.nih.gov/26041706/" },
+      ],
+      syringes: [
+        {
+          name: "BD Ultra-Fine 0.5ml — Aguja 31G 6mm (caja x100u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-05ml-aguja-31-g-6mm-100u/p/MLA23350872",
+          volume: "0.5 ml",
+          when: "Ideal para la fase de escalada inicial (semanas 1-4, dosis 2-4 mg). Con reconstitucion concentrada (1ml de agua en vial 10mg = 10 mg/ml): 2mg = 0.2ml y 4mg = 0.4ml — la de 0.5ml cubre estas dosis con buena precision. Para escalada mas gradual (reconstituir con 2ml = 5mg/ml): 2mg = 0.4ml, sigue entrando en 0.5ml.",
+        },
+        {
+          name: "BD Ultra-Fine 1ml — Aguja 31G 6mm (caja x50u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-1ml-aguja-31-g-6mm-50u/up/MLAU152011225",
+          volume: "1 ml",
+          when: "Recomendada para la fase de mantenimiento (6-12 mg/semana). Con reconstitucion concentrada (10mg/ml con 1ml de agua): 6mg = 0.6ml y 8mg = 0.8ml caben en 1ml con precision. Para 10-12mg se necesitan dos viales o ajustar la concentracion. La de 1ml es la solucion practica para el protocolo avanzado semanal.",
+        },
+      ],
+    },
     faq: baseFaq,
   },
 
@@ -520,7 +596,32 @@ export const peptides: Peptide[] = [
       "Leve enrojecimiento en aplicación tópica en pieles muy sensibles",
       "Sin toxicidad sistémica en dosis estándar",
     ],
-    protocol: { dose: "1-2 mg (inyectable) / Concentración al 1-5% (tópico)", frequency: "1-2 veces al día", duration: "Uso continuo o ciclos de 4-8 semanas", route: "Subcutánea o tópica (mezcla con crema o serum base)" },
+    protocol: {
+      dose: "Inyectable conservador: 1 mg/dia (o 1 mg x 2-3 veces/semana para empezar). Inyectable estandar: 2 mg/dia. Inyectable alto: 3 mg/dia (protocolos avanzados documentados). Topico: concentracion 1-3% mezclado en crema o serum base, uso continuo posible. La literatura especializada reporta 1.5 mg/dia inyectable como la dosis mas frecuentemente utilizada.",
+      frequency: "Inyectable: 5 dias on / 2 dias off. Topico: 1-2 aplicaciones diarias directamente en piel o cuero cabelludo.",
+      duration: "Estandar: 30 dias on / 14 dias off. Intensivo: 8 semanas on / 4 semanas off. Topico: uso continuo posible por el bajo riesgo sistemico.",
+      route: "Subcutanea (jeringa de insulina 27-31G, zona abdominal lateral al ombligo, rotar sitio). Topica: mezclar con crema hidratante sin fragancia o serum base neutro.",
+      notes: "PROTOCOLO DE REFERENCIA — La informacion sobre dosis, frecuencia y duracion presentada en esta tabla es de caracter exclusivamente informativo, compilada a partir de literatura cientifica publicada y fuentes especializadas disponibles en internet. NO constituye prescripcion medica ni recomendacion terapeutica. Cada persona tiene una condicion de salud unica que puede modificar las dosis adecuadas. CONSULTE SIEMPRE CON UN PROFESIONAL DE LA SALUD calificado antes de iniciar cualquier protocolo de peptidos inyectables. Contraindicado en embarazo, lactancia, enfermedad de Wilson, cancer activo y alergia al cobre.",
+      studies: [
+        { title: "Regenerative and Protective Actions of the GHK-Cu Peptide in the Light of the New Gene Data — Pickart & Margolina, NIH/PMC (2018)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073405/" },
+        { title: "The potential of GHK as an anti-aging peptide — Gorouhi & Maibach, NIH/PMC (2022)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8789089/" },
+        { title: "Exploring the beneficial effects of GHK-Cu on colitis and underlying mechanisms — Frontiers in Pharmacology (2025)", url: "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2025.1551843/full" },
+      ],
+      syringes: [
+        {
+          name: "BD Ultra-Fine 0.5ml — Aguja 31G 6mm (caja x100u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-05ml-aguja-31-g-6mm-100u/p/MLA23350872",
+          volume: "0.5 ml",
+          when: "Ideal para dosis de 1 mg. A concentracion estandar (16.67 mg/ml con 3ml de agua en vial 50mg), 1mg equivale a apenas 0.06ml — el barril de 0.5ml tiene graduaciones mas juntas y permite leer esa medida con mucha mas precision. Menos espacio muerto en la aguja significa menos desperdicio de peptido. Recomendada para principiantes y para protocolos de dosis bajas o medias.",
+        },
+        {
+          name: "BD Ultra-Fine 1ml — Aguja 31G 6mm (caja x50u)",
+          url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-1ml-aguja-31-g-6mm-50u/up/MLAU152011225",
+          volume: "1 ml",
+          when: "Conveniente cuando la dosis en mililitros supera 0.5ml, lo que ocurre si se reconstituye el vial con poco agua (concentracion baja, por ej. 1ml de agua en vial 50mg da 50mg/ml, pero 2mg de dosis = 0.04ml, sin problema). En la practica, para GHK-Cu a dosis de 2mg con agua abundante, puede ser necesaria. Tambien util si se apilan varios peptidos en la misma jeringa y el volumen total crece.",
+        },
+      ],
+    },
     faq: baseFaq,
   },
   {

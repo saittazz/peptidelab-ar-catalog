@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Zap, TrendingDown, Flame, Sparkles, Clock,
-  Shield, Target, Leaf, Star, ShieldAlert,
+  Shield, Target, Leaf, ShieldAlert, BookOpen, ExternalLink,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { DotGridHero } from "@/components/DotGridHero";
@@ -108,6 +108,53 @@ const combos = [
   },
 ];
 
+const references = [
+  {
+    category: "Recuperacion de lesiones - BPC-157 y TB-500",
+    studies: [
+      { title: "BPC-157: mecanismos moleculares en reparacion tisular (Seiwerth et al., 2022)", url: "https://pubmed.ncbi.nlm.nih.gov/34877780/" },
+      { title: "BPC-157 en reparacion de tendones rotulianos en ratas (Krivic et al., 2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16631589/" },
+      { title: "Thymosin Beta-4 y regeneracion tisular - revision (Sosne & Kleinman, 2010)", url: "https://pubmed.ncbi.nlm.nih.gov/20048486/" },
+    ],
+  },
+  {
+    category: "Secretagogos de GH - CJC-1295, Ipamorelin, Sermorelin",
+    studies: [
+      { title: "CJC-1295: estimulacion prolongada de GH en adultos sanos (Teichman et al., 2006)", url: "https://pubmed.ncbi.nlm.nih.gov/16418205/" },
+      { title: "Ipamorelin: perfil de secretagogo selectivo de GH (Raun et al., 1998)", url: "https://pubmed.ncbi.nlm.nih.gov/9849822/" },
+      { title: "Sermorelin: revision de uso clinico y seguridad (Walker et al., 1996)", url: "https://pubmed.ncbi.nlm.nih.gov/8742578/" },
+    ],
+  },
+  {
+    category: "Perdida de grasa - Tesamorelin, AOD-9604, Tirzepatide",
+    studies: [
+      { title: "Tesamorelin en lipodistrofia visceral (FDA aprobado) - Falutz et al. (2010)", url: "https://pubmed.ncbi.nlm.nih.gov/20956617/" },
+      { title: "AOD-9604 y reduccion de grasa en modelos animales - Heffernan et al. (2001)", url: "https://pubmed.ncbi.nlm.nih.gov/11346665/" },
+      { title: "Tirzepatide - ensayo clinico SURMOUNT-1: reduccion de hasta 22.5% del peso corporal (Jastreboff et al., 2022)", url: "https://pubmed.ncbi.nlm.nih.gov/35658024/" },
+    ],
+  },
+  {
+    category: "Piel y tejido conectivo - GHK-Cu",
+    studies: [
+      { title: "GHK-Cu: peptido de cobre y regeneracion cutanea - revision (Pickart et al., 2015)", url: "https://pubmed.ncbi.nlm.nih.gov/25840646/" },
+      { title: "GHK-Cu: efectos sobre la expresion genica en fibroblastos (Pickart & Margolina, 2018)", url: "https://pubmed.ncbi.nlm.nih.gov/29890743/" },
+    ],
+  },
+  {
+    category: "Longevidad y envejecimiento celular - Epithalon, NAD+",
+    studies: [
+      { title: "Epithalon y elongacion de telomeros en celulas humanas (Khavinson et al., 2003)", url: "https://pubmed.ncbi.nlm.nih.gov/14556981/" },
+      { title: "NAD+ en funcion mitocondrial y envejecimiento - revision (Guarente, 2013)", url: "https://pubmed.ncbi.nlm.nih.gov/23713420/" },
+    ],
+  },
+  {
+    category: "Funcion inmune - Thymosin Alpha-1",
+    studies: [
+      { title: "Thymosin Alpha-1: inmunomodulacion y aplicaciones clinicas - revision (Camerini et al., 2018)", url: "https://pubmed.ncbi.nlm.nih.gov/29858139/" },
+    ],
+  },
+];
+
 const faq = [
   {
     q: "¿Me tengo que inyectar?",
@@ -143,6 +190,27 @@ const HowToChoose = () => {
           <p className="text-lg text-muted-foreground leading-relaxed animate-fade-in">
             No necesitas saber de bioquimica. Identifica tu situacion y descubri que compuesto se asocia a cada objetivo segun la investigacion cientifica.
           </p>
+        </div>
+      </section>
+
+      {/* Top disclaimer */}
+      <section className="py-6 border-b border-border bg-warning/[0.03]">
+        <div className="container max-w-4xl">
+          <div className="p-5 rounded-2xl border border-warning/30 bg-warning/[0.06] flex gap-3.5">
+            <ShieldAlert size={20} className="text-warning shrink-0 mt-0.5" />
+            <div className="text-sm text-muted-foreground leading-relaxed space-y-2">
+              <p>
+                <strong className="text-foreground font-semibold">Importante antes de continuar:</strong>{" "}
+                La informacion de esta guia se basa en estudios preclínicos y clinicos publicados en revistas cientificas. No constituye diagnostico medico, recomendacion terapeutica ni protocolo de tratamiento.
+              </p>
+              <p>
+                Si padeces alguna condicion de salud preexistente (enfermedades cardiovasculares, diabetes, cancer, enfermedades autoinmunes, trastornos hormonales, embarazo u otras), <strong className="text-foreground font-medium">es imprescindible consultar con un medico especialista antes de considerar cualquier compuesto</strong>. Los estudios citados en esta pagina fueron realizados en condiciones controladas y sus resultados no son directamente extrapolables a toda la poblacion.
+              </p>
+              <p>
+                El hecho de que un estudio muestre un efecto sobre una condicion especifica <strong className="text-foreground font-medium">no implica que ese compuesto este aprobado para tratar dicha condicion</strong>, ni que sea seguro para cada individuo.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -218,6 +286,40 @@ const HowToChoose = () => {
         </div>
       </section>
 
+      {/* References */}
+      <section className="py-14 md:py-20 border-b border-border">
+        <div className="container">
+          <ScrollReveal><div className="flex items-center gap-2.5 mb-2"><BookOpen size={20} className="text-primary" /><p className="text-sm uppercase tracking-[0.2em] text-primary font-medium">Evidencia cientifica</p></div></ScrollReveal>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-2">Fuentes bibliograficas</h2></ScrollReveal>
+          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10 max-w-2xl">Los compuestos descritos en esta guia cuentan con investigacion publicada. Las fuentes a continuacion corresponden a los estudios de referencia para cada objetivo. Todos los enlaces dirigen a PubMed, la base de datos de literatura medica del NCBI (NIH).</p></ScrollReveal>
+          <div className="grid md:grid-cols-2 gap-5">
+            {references.map((ref, i) => (
+              <div key={ref.category} style={{ animationDelay: `${i * 60}ms` }} className="bg-card border border-border rounded-xl p-5 animate-slide-in-left">
+                <h3 className="font-display font-semibold text-sm text-foreground mb-3 pb-3 border-b border-border">{ref.category}</h3>
+                <ul className="space-y-2.5">
+                  {ref.studies.map((s) => (
+                    <li key={s.url} className="flex items-start gap-2">
+                      <ExternalLink size={13} className="text-primary shrink-0 mt-0.5" />
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="text-xs text-muted-foreground hover:text-primary hover:underline leading-relaxed transition-colors"
+                      >
+                        {s.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground mt-6 leading-relaxed max-w-3xl">
+            <strong className="text-foreground">Nota sobre los estudios:</strong> Muchas investigaciones sobre peptidos se realizaron en modelos animales o en ensayos de fase temprana con poblaciones reducidas. La evidencia en humanos varia segun el compuesto. Tesamorelin y Tirzepatide tienen aprobacion de la FDA para indicaciones especificas; el resto son compuestos de investigacion sin aprobacion para uso clinico general.
+          </p>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-14 md:py-20 border-b border-border">
         <div className="container max-w-3xl">
@@ -231,11 +333,22 @@ const HowToChoose = () => {
         <div className="container max-w-3xl">
           <div className="p-5 rounded-2xl border border-warning/25 bg-warning/[0.04] flex gap-3.5">
             <ShieldAlert size={19} className="text-warning shrink-0 mt-0.5" />
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              <strong className="text-foreground font-medium">Aviso legal:</strong>{" "}
-              Este contenido es exclusivamente educativo e informativo. No se comercializa, promociona ni vende ningun tipo de sustancia desde este sitio. La informacion no constituye consejo medico. Consulte siempre a un profesional de la salud. Para mas informacion:{" "}
-              <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060 (WhatsApp)</a>.
-            </p>
+            <div className="text-sm text-muted-foreground leading-relaxed space-y-2">
+              <p>
+                <strong className="text-foreground font-medium">Aviso legal:</strong>{" "}
+                Este contenido es exclusivamente educativo e informativo. No se comercializa, promociona ni vende ningun tipo de sustancia desde este sitio. La informacion presentada refleja hallazgos de la literatura cientifica publicada y no constituye consejo medico, diagnostico ni prescripcion.
+              </p>
+              <p>
+                Las asociaciones entre compuestos y objetivos descritas en esta guia se basan en estudios de investigacion. <strong className="text-foreground font-medium">Ningun contenido de este sitio debe interpretarse como una recomendacion para personas con condiciones medicas diagnosticadas.</strong> Quienes padezcan enfermedades cronicas, esten bajo tratamiento medico, o presenten condiciones hormonales, cardiovasculares, oncologicas o autoinmunes deben consultar a un medico especialista antes de considerar cualquier protocolo de este tipo.
+              </p>
+              <p>
+                Los resultados descritos en estudios no garantizan los mismos resultados en cada individuo. Las respuestas fisiologicas son variables y dependen de factores individuales.
+              </p>
+              <p>
+                Para consultas:{" "}
+                <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060 (WhatsApp)</a>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
