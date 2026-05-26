@@ -91,22 +91,18 @@ const PeptideDetail = () => {
               </Section>
 
               <Section title="Protocolo de referencia">
-                <div className="overflow-hidden border border-border/60 rounded-2xl bg-card/50">
-                  <table className="w-full text-sm">
-                    <tbody>
-                      {[
-                        ["Dosis", p.protocol.dose],
-                        ["Frecuencia", p.protocol.frequency],
-                        ["Duración", p.protocol.duration],
-                        ["Vía", p.protocol.route],
-                      ].map(([k, v], i) => (
-                        <tr key={k} className={`border-b border-border/40 last:border-0 ${i % 2 === 0 ? "bg-secondary/20" : ""}`}>
-                          <td className="py-3.5 px-5 font-medium text-muted-foreground w-36 text-[0.85rem] uppercase tracking-wider">{k}</td>
-                          <td className="py-3.5 px-5 font-mono text-foreground">{v}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    ["Dosis", p.protocol.dose],
+                    ["Frecuencia", p.protocol.frequency],
+                    ["Duración", p.protocol.duration],
+                    ["Vía", p.protocol.route],
+                  ].map(([k, v]) => (
+                    <div key={k} className="border border-border/60 rounded-xl bg-card/50 px-4 py-4 flex flex-col gap-1.5">
+                      <span className="text-[0.7rem] font-bold uppercase tracking-widest text-primary">{k}</span>
+                      <p className="text-[0.9rem] text-foreground leading-relaxed">{v}</p>
+                    </div>
+                  ))}
                 </div>
                 {p.protocol.notes && (
                   <div className="mt-4 p-4 rounded-xl border border-warning/30 bg-warning/[0.05] flex gap-3">
