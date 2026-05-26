@@ -7,7 +7,6 @@ import Index from "./pages/Index.tsx";
 import Catalog from "./pages/Catalog.tsx";
 import PeptideDetail from "./pages/PeptideDetail.tsx";
 import Education from "./pages/Education.tsx";
-import HowToBuy from "./pages/HowToBuy.tsx";
 import HowToChoose from "./pages/HowToChoose.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -27,7 +26,6 @@ const App = () => (
           <Route path="/catalogo" element={<Catalog />} />
           <Route path="/catalogo/:slug" element={<PeptideDetail />} />
           <Route path="/que-son-los-peptidos" element={<Education />} />
-          <Route path="/como-comprar" element={<HowToBuy />} />
           <Route path="/como-elegir" element={<HowToChoose />} />
           <Route path="/contacto" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

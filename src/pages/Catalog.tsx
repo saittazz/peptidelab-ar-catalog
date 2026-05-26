@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, X, SlidersHorizontal, LayoutGrid, List, ArrowUpDown } from "lucide-react";
+import { Search, X, SlidersHorizontal, LayoutGrid, List, ArrowUpDown, ShieldAlert } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { ProductCard } from "@/components/ProductCard";
 import { DotGridHero } from "@/components/DotGridHero";
@@ -19,12 +19,10 @@ const categoryDescriptions: Record<string, string> = {
 const Catalog = () => {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<string>("Todos");
-  const [sort, setSort] = useState<"default" | "stock" | "price-desc" | "price-asc">("default");
+  const [sort, setSort] = useState<"default" | "alpha">("default");
   const [viewMode, setViewMode] = useState<"grid" | "list">(() =>
     window.innerWidth < 768 ? "list" : "grid"
   );
-
-  const stockOrder = { disponible: 0, ultimas: 1, "sin-stock": 2 };
 
   const filtered = useMemo(() => {
     const list = peptides.filter((p) => {
@@ -33,28 +31,8 @@ const Catalog = () => {
       return matchQ && matchC;
     });
 
-    if (sort === "stock") {
-      return [...list].sort((a, b) => {
-        const aInStock = !a.priceOnRequest ? 0 : 1;
-        const bInStock = !b.priceOnRequest ? 0 : 1;
-        if (aInStock !== bInStock) return aInStock - bInStock;
-        if (!a.priceOnRequest && !b.priceOnRequest) return b.price - a.price;
-        return stockOrder[a.stock] - stockOrder[b.stock];
-      });
-    }
-    if (sort === "price-desc") {
-      return [...list].sort((a, b) => {
-        if (a.priceOnRequest && !b.priceOnRequest) return 1;
-        if (!a.priceOnRequest && b.priceOnRequest) return -1;
-        return b.price - a.price;
-      });
-    }
-    if (sort === "price-asc") {
-      return [...list].sort((a, b) => {
-        if (a.priceOnRequest && !b.priceOnRequest) return 1;
-        if (!a.priceOnRequest && b.priceOnRequest) return -1;
-        return a.price - b.price;
-      });
+    if (sort === "alpha") {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
     return list;
   }, [q, filter, sort]);
@@ -67,12 +45,12 @@ const Catalog = () => {
       <section className="relative py-12 border-b border-border/40 overflow-hidden">
         <DotGridHero />
         <div className="container relative z-10">
-          <p className="eyebrow mb-3 animate-fade-in">Catálogo</p>
+          <p className="eyebrow mb-3 animate-fade-in">Catalogo informativo</p>
           <h1 className="text-4xl md:text-5xl font-bold mb-5 animate-fade-in [animation-delay:60ms]">
-            Todos nuestros <span className="text-gradient">péptidos</span>
+            Guía de <span className="text-gradient">péptidos</span>
           </h1>
           <p className="text-muted-foreground text-lg max-w-xl leading-relaxed mb-8 animate-fade-in [animation-delay:120ms]">
-            Explorá la selección completa. Cada ficha incluye protocolo de referencia, usos reportados y precauciones.
+            Informacion educativa sobre cada compuesto. Cada ficha incluye mecanismo de accion, usos reportados en la literatura y protocolo de referencia.
           </p>
           <div className="animate-fade-in [animation-delay:180ms]">
             <CatalogBanner />
@@ -156,9 +134,7 @@ const Catalog = () => {
                   className="appearance-none bg-card border border-border/60 rounded-lg pl-7 pr-7 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary/60 cursor-pointer hover:border-primary/30 transition-colors"
                 >
                   <option value="default">Orden por defecto</option>
-                  <option value="stock">En Stock primero</option>
-                  <option value="price-desc">Precio: Mayor a menor</option>
-                  <option value="price-asc">Precio: Menor a mayor</option>
+                  <option value="alpha">Orden alfabetico</option>
                 </select>
                 <svg className="absolute right-2 pointer-events-none text-muted-foreground" width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
                   <path d="M5 7L1 3h8L5 7z" />
@@ -195,7 +171,7 @@ const Catalog = () => {
             <div className="text-center py-24 border border-border/40 rounded-2xl bg-card/30">
               <p className="text-muted-foreground mb-3">No se encontraron resultados para <strong className="text-foreground">"{q}"</strong>.</p>
               <button onClick={() => { setQ(""); setFilter("Todos"); }} className="text-sm text-primary hover:underline">
-                Ver todos los péptidos
+                Ver todos los compuestos
               </button>
             </div>
           ) : (
@@ -207,6 +183,16 @@ const Catalog = () => {
               ))}
             </div>
           )}
+
+          {/* Disclaimer */}
+          <div className="mt-12 p-5 rounded-2xl border border-warning/25 bg-warning/[0.04] flex gap-3.5">
+            <ShieldAlert size={19} className="text-warning shrink-0 mt-0.5" />
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              <strong className="text-foreground font-medium">Aviso legal:</strong>{" "}
+              Este catalogo es de caracter exclusivamente educativo e informativo. No se comercializa, promociona ni vende ningun tipo de sustancia desde este sitio. La informacion no constituye consejo medico ni reemplaza la consulta con un profesional de la salud. Para mas informacion:{" "}
+              <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060 (WhatsApp)</a>.
+            </p>
+          </div>
         </div>
       </section>
     </Layout>

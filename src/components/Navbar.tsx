@@ -7,9 +7,8 @@ import { PrimaryButton } from "./PrimaryButton";
 const links = [
   { to: "/", label: "Inicio" },
   { to: "/catalogo", label: "Catálogo" },
-  { to: "/como-elegir", label: "¿Cuál elijo?" },
+  { to: "/como-elegir", label: "Guía de elección" },
   { to: "/que-son-los-peptidos", label: "Educación" },
-  { to: "/como-comprar", label: "Cómo comprar" },
   { to: "/contacto", label: "Contacto" },
 ];
 
@@ -76,8 +75,14 @@ export const Navbar = () => {
         </nav>
 
         <div className="hidden lg:flex items-center gap-3">
-          <PrimaryButton as={Link} to="/contacto" className="text-sm px-5 py-2.5">
-            Comprar ahora
+          <PrimaryButton
+            as="a"
+            href="https://wa.me/5492215227060?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20p%C3%A9ptidos"
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm px-5 py-2.5"
+          >
+            Más información
           </PrimaryButton>
         </div>
 
@@ -113,8 +118,14 @@ export const Navbar = () => {
               </NavLink>
             ))}
             <div className="pt-3 pb-1">
-              <PrimaryButton as={Link} to="/contacto" className="w-full justify-center">
-                Comprar ahora
+              <PrimaryButton
+                as="a"
+                href="https://wa.me/5492215227060?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20p%C3%A9ptidos"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full justify-center"
+              >
+                Más información
               </PrimaryButton>
             </div>
           </div>

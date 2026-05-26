@@ -2,10 +2,9 @@ import { Link } from "react-router-dom";
 import { FlaskConical, Instagram, MessageCircle, Mail, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
-  { to: "/catalogo", label: "Catálogo" },
-  { to: "/como-elegir", label: "¿Cómo sé cuál comprar?" },
+  { to: "/catalogo", label: "Catálogo informativo" },
+  { to: "/como-elegir", label: "Guía de elección" },
   { to: "/que-son-los-peptidos", label: "¿Qué son los péptidos?" },
-  { to: "/como-comprar", label: "Cómo comprar" },
   { to: "/contacto", label: "Contacto" },
 ];
 
@@ -34,12 +33,8 @@ export const Footer = () => {
               </span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-[260px]">
-              Péptidos de investigación de alta pureza. Información transparente y atención profesional en toda Argentina.
+              Portal educativo e informativo sobre péptidos de investigación. Contenido con fines exclusivamente divulgativos.
             </p>
-            <div className="flex items-center gap-2 mt-6">
-              <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
-              <span className="text-xs text-muted-foreground">Disponible · Respondemos hoy</span>
-            </div>
           </div>
 
           {/* Navigation */}
@@ -88,7 +83,8 @@ export const Footer = () => {
           <div className="container py-6 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
             <p className="text-xs text-muted-foreground leading-relaxed max-w-2xl">
               <strong className="text-foreground/70 font-medium">Aviso legal:</strong>{" "}
-              Los productos se ofrecen exclusivamente con fines de investigación. No destinados al consumo humano ni reemplazan tratamientos médicos.
+              Este sitio web es de caracter exclusivamente educativo e informativo. No se promociona, comercializa ni vende ningun tipo de sustancia. La informacion aqui presentada no constituye consejo medico ni reemplaza la consulta con un profesional de la salud. Para mas informacion, comunicate al{" "}
+              <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060</a>.
             </p>
             <p className="text-xs text-muted-foreground shrink-0">© {new Date().getFullYear()} PeptideLab AR</p>
           </div>

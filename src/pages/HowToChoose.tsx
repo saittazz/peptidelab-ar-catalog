@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Zap, TrendingDown, Flame, Sparkles, Clock,
-  Shield, Target, Leaf, Star,
+  Shield, Target, Leaf, Star, ShieldAlert,
 } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { DotGridHero } from "@/components/DotGridHero";
@@ -118,8 +118,8 @@ const faq = [
     a: "Depende del péptido y la dosis, pero en general un vial cubre entre 15 y 30 días. Una vez reconstituido con agua bacteriostática, se conserva refrigerado hasta 30 días.",
   },
   {
-    q: "¿Necesito receta médica?",
-    a: "No. Nuestros productos se comercializan exclusivamente con fines de investigación. Igual, siempre recomendamos consultar con un profesional antes de iniciar cualquier protocolo.",
+    q: "¿Es necesario consultar con un profesional?",
+    a: "Siempre se recomienda consultar con un profesional de la salud antes de considerar cualquier protocolo. La informacion de este sitio es puramente educativa.",
   },
   {
     q: "¿Se pueden combinar?",
@@ -141,7 +141,7 @@ const HowToChoose = () => {
           <p className="text-sm uppercase tracking-[0.2em] text-primary mb-3 animate-fade-in">Guía de elección</p>
           <h1 className="text-4xl md:text-6xl font-bold mb-5 animate-fade-in">¿Cómo sé <span className="text-gradient">cuál elegir</span>?</h1>
           <p className="text-lg text-muted-foreground leading-relaxed animate-fade-in">
-            No necesitás saber de bioquímica para elegir. Identificate con una situación concreta y vas a saber exactamente qué necesitás.
+            No necesitas saber de bioquimica. Identifica tu situacion y descubri que compuesto se asocia a cada objetivo segun la investigacion cientifica.
           </p>
         </div>
       </section>
@@ -149,8 +149,8 @@ const HowToChoose = () => {
       {/* Decision system */}
       <section className="py-14 md:py-20 border-b border-border">
         <div className="container">
-          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-2">¿Con cuál situación te identificás?</h2></ScrollReveal>
-          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10">Encontrá tu caso y te decimos qué comprar.</p></ScrollReveal>
+          <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-2">¿Con cual situacion te identificas?</h2></ScrollReveal>
+          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10">Encontra tu caso y descubri que compuesto se asocia a cada objetivo segun la literatura.</p></ScrollReveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {scenarios.map((s, i) => (
               <div
@@ -177,7 +177,7 @@ const HowToChoose = () => {
         <div className="container">
           <ScrollReveal><p className="eyebrow text-sm uppercase tracking-[0.2em] text-primary mb-3">Arrancar de cero</p></ScrollReveal>
           <ScrollReveal delay={80}><h2 className="text-3xl md:text-4xl font-bold mb-2">¿Es tu primera vez?</h2></ScrollReveal>
-          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10">Los 3 mejores productos para empezar. Sin complicaciones, sin riesgos innecesarios.</p></ScrollReveal>
+          <ScrollReveal delay={160}><p className="text-muted-foreground mb-10">Los 3 compuestos mas recomendados en la literatura para principiantes.</p></ScrollReveal>
           <div className="grid sm:grid-cols-3 gap-5">
             {starters.map((s, i) => (
               <div key={s.title} style={{ animationDelay: `${i * 100}ms` }} className="relative bg-card border border-border rounded-xl p-6 animate-slide-in-left">
@@ -226,17 +226,31 @@ const HowToChoose = () => {
         </div>
       </section>
 
+      {/* Disclaimer */}
+      <section className="py-8">
+        <div className="container max-w-3xl">
+          <div className="p-5 rounded-2xl border border-warning/25 bg-warning/[0.04] flex gap-3.5">
+            <ShieldAlert size={19} className="text-warning shrink-0 mt-0.5" />
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              <strong className="text-foreground font-medium">Aviso legal:</strong>{" "}
+              Este contenido es exclusivamente educativo e informativo. No se comercializa, promociona ni vende ningun tipo de sustancia desde este sitio. La informacion no constituye consejo medico. Consulte siempre a un profesional de la salud. Para mas informacion:{" "}
+              <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060 (WhatsApp)</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-14 md:py-20">
         <div className="container">
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-12 lg:p-16 text-center">
             <div className="absolute inset-0 dot-grid opacity-30" />
-            <h2 className="relative text-3xl md:text-4xl font-bold mb-4">¿Ya sabés lo que querés?</h2>
+            <h2 className="relative text-3xl md:text-4xl font-bold mb-4">¿Queres saber mas?</h2>
             <p className="relative text-muted-foreground max-w-xl mx-auto mb-8">
-              Explorá el catálogo completo con precios, protocolos y disponibilidad actualizada.
+              Explora las fichas informativas de cada compuesto con mecanismos de accion, protocolos de referencia y evidencia cientifica.
             </p>
             <PrimaryButton as={Link} to="/catalogo" className="relative px-7 py-3.5 text-base">
-              Ver catálogo <ArrowRight size={16} />
+              Ver fichas informativas <ArrowRight size={16} />
             </PrimaryButton>
           </div>
         </div>

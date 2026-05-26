@@ -1,8 +1,7 @@
 import { Link, useParams } from "react-router-dom";
-import { CheckCircle2, AlertTriangle, MessageCircle, Mail, ArrowLeft, ShieldAlert, FlaskConical } from "lucide-react";
+import { CheckCircle2, AlertTriangle, MessageCircle, ArrowLeft, ShieldAlert, FlaskConical, Info } from "lucide-react";
 import { Layout } from "@/components/Layout";
-import { peptides, formatARS } from "@/data/peptides";
-import { StockBadge } from "@/components/StockBadge";
+import { peptides } from "@/data/peptides";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { ProductCard } from "@/components/ProductCard";
@@ -25,9 +24,7 @@ const PeptideDetail = () => {
 
   const related = peptides.filter((x) => x.slug !== p.slug).slice(0, 3);
   const waMsg = encodeURIComponent(
-    p.priceOnRequest
-      ? `Hola, me interesa ${p.name}. ¿Pueden confirmar precio y disponibilidad?`
-      : `Hola, me interesa ${p.name} (${formatARS(p.price)}).`
+    `Hola, quiero más información sobre ${p.name}.`
   );
 
   return (
@@ -122,53 +119,46 @@ const PeptideDetail = () => {
                 <ShieldAlert size={19} className="text-warning shrink-0 mt-0.5" />
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   <strong className="text-foreground font-medium">Aviso legal:</strong>{" "}
-                  Producto destinado exclusivamente a fines de investigación. No apto para consumo humano. La información es de carácter educativo y no reemplaza el consejo médico profesional.
+                  La informacion presentada en esta ficha es de caracter exclusivamente educativo e informativo, basada en literatura cientifica publicada. Este sitio no comercializa, promociona ni vende ningun tipo de sustancia. No constituye consejo medico. Consulte siempre a un profesional de la salud antes de tomar cualquier decision. Para mas informacion:{" "}
+                  <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060 (WhatsApp)</a>.
                 </p>
               </div>
             </article>
 
             {/* Sidebar */}
-            <aside className="lg:sticky lg:top-28 h-fit">
+            <aside className="lg:sticky lg:top-28 h-fit space-y-4">
               <div className="bg-card/70 backdrop-blur-sm border border-border/60 rounded-2xl p-6 shadow-[var(--shadow-card)]">
-                <StockBadge stock={p.stock} className="mb-5" />
-
-                <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">Precio</div>
-                <div className="font-mono text-4xl font-bold mb-1">{formatARS(p.price)}</div>
-                <div className={`text-xs text-muted-foreground ${p.orderWithDelay ? "mb-2" : "mb-7"}`}>
-                  {p.priceOnRequest ? "Consultá disponibilidad y precio" : "USD · sin cargos ocultos"}
+                <div className="flex items-center gap-2 mb-4">
+                  <Info size={16} className="text-primary" />
+                  <span className="text-sm font-semibold">Ficha informativa</span>
                 </div>
-                {p.orderWithDelay && (
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400/90 bg-amber-400/10 border border-amber-400/20 rounded-lg px-3 py-1.5 mb-7">
-                    <span>⏳</span> Se puede pedir con demora
-                  </div>
-                )}
+
+                <div className="space-y-3 text-xs text-muted-foreground mb-6">
+                  {p.categories.map((c) => (
+                    <div key={c} className="flex items-center gap-2.5">
+                      <CheckCircle2 size={13} className="text-primary shrink-0" />
+                      Categoria: {c}
+                    </div>
+                  ))}
+                </div>
 
                 <div className="space-y-3">
                   <a
-                    href={`https://wa.me/542215227060?text=${waMsg}`}
+                    href={`https://wa.me/5492215227060?text=${waMsg}`}
                     target="_blank"
                     rel="noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:brightness-110 active:scale-[0.98] text-white font-semibold px-5 py-3.5 rounded-xl transition-all shadow-[0_4px_20px_-4px_hsl(142_70%_49%_/_0.4)] hover:shadow-[0_6px_28px_-4px_hsl(142_70%_49%_/_0.55)]"
                   >
-                    <MessageCircle size={18} /> Comprar por WhatsApp
+                    <MessageCircle size={18} /> Consultar por WhatsApp
                   </a>
-                  <PrimaryButton as={Link} to="/contacto" variant="outline" className="w-full">
-                    <Mail size={15} /> Otros medios de contacto
-                  </PrimaryButton>
                 </div>
+              </div>
 
-                <div className="mt-7 pt-6 border-t border-border/50 space-y-3 text-xs text-muted-foreground">
-                  {[
-                    "Pureza HPLC certificada",
-                    "Envío refrigerado nacional",
-                    "Empaque discreto",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-2.5">
-                      <CheckCircle2 size={13} className="text-success shrink-0" />
-                      {item}
-                    </div>
-                  ))}
-                </div>
+              <div className="p-4 rounded-xl border border-warning/25 bg-warning/[0.04]">
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  <strong className="text-foreground/70 font-medium">Disclaimer:</strong>{" "}
+                  Este contenido es exclusivamente educativo e informativo. No se comercializa ni vende ningun producto desde este sitio. Consulte siempre a un profesional de la salud.
+                </p>
               </div>
             </aside>
           </div>

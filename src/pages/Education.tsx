@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Activity, Brain, Heart, Dumbbell, Moon, Shield } from "lucide-react";
+import { ArrowRight, Activity, Brain, Heart, Dumbbell, Moon, Shield, ShieldAlert } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { DotGridHero } from "@/components/DotGridHero";
 import { PrimaryButton } from "@/components/PrimaryButton";
@@ -18,7 +18,7 @@ const useCases = [
 const faq = [
   { q: "¿Los péptidos son hormonas?", a: "Algunos péptidos modulan la liberación de hormonas, pero no todos lo son. La mayoría son fragmentos cortos de proteínas con funciones específicas." },
   { q: "¿Cómo se administran?", a: "La vía más habitual es subcutánea con jeringas de insulina. Cada compuesto tiene su protocolo recomendado." },
-  { q: "¿Son legales en Argentina?", a: "Se comercializan exclusivamente con fines de investigación. No están aprobados como medicamentos de venta libre." },
+  { q: "¿Cual es el marco regulatorio en Argentina?", a: "La ANMAT clasifica estos compuestos como reactivos de uso exclusivo para investigacion cientifica. No estan aprobados como medicamentos de venta libre." },
   { q: "¿Cuánto tardan en hacer efecto?", a: "Depende del péptido y del objetivo. Algunos reportan cambios en días, otros requieren ciclos de varias semanas." },
   { q: "¿Necesito acompañamiento médico?", a: "Sí, siempre recomendamos consultar con un profesional de la salud antes de iniciar cualquier protocolo." },
   { q: "¿Cómo se conservan?", a: "Liofilizados a temperatura ambiente; reconstituidos, refrigerados entre 2°C y 8°C." },
@@ -328,17 +328,31 @@ const Education = () => {
         </div>
       </section>
 
+      {/* Disclaimer */}
+      <section className="py-8 border-t border-border">
+        <div className="container max-w-3xl">
+          <div className="p-5 rounded-2xl border border-warning/25 bg-warning/[0.04] flex gap-3.5">
+            <ShieldAlert size={19} className="text-warning shrink-0 mt-0.5" />
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              <strong className="text-foreground font-medium">Aviso legal:</strong>{" "}
+              Todo el contenido de este sitio es de caracter exclusivamente educativo e informativo. No se comercializa, promociona ni vende ningun tipo de sustancia. La informacion no constituye consejo medico ni reemplaza la consulta con un profesional de la salud. Para mas informacion:{" "}
+              <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060 (WhatsApp)</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container">
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 md:p-12 lg:p-16 text-center">
             <div className="absolute inset-0 dot-grid opacity-30" />
-            <h2 className="relative text-3xl md:text-4xl font-bold mb-4">Listo para explorar el catálogo</h2>
+            <h2 className="relative text-3xl md:text-4xl font-bold mb-4">Explora las fichas informativas</h2>
             <p className="relative text-muted-foreground max-w-xl mx-auto mb-8">
-              Conocé los compuestos disponibles, sus protocolos y precios actualizados.
+              Conoce cada compuesto en detalle: mecanismo de accion, usos reportados y protocolos de referencia.
             </p>
             <PrimaryButton as={Link} to="/catalogo" className="relative px-7 py-3.5 text-base">
-              Ver catálogo <ArrowRight size={16} />
+              Ver fichas informativas <ArrowRight size={16} />
             </PrimaryButton>
           </div>
         </div>

@@ -21,10 +21,9 @@ export interface Peptide {
 }
 
 const baseFaq = [
-  { q: "¿Cómo se conserva?", a: "Guardar en heladera (2-8°C) antes de abrir, protegido de la luz. Una vez reconstituido con agua bacteriostática, conservar en heladera y usar dentro de 28 días. Dejar que el vial llegue a temperatura ambiente (10 minutos) antes de abrirlo." },
-  { q: "¿Necesito receta médica?", a: "Son compuestos de investigación. Recomendamos consultar con un profesional de la salud antes de iniciar cualquier protocolo." },
-  { q: "¿Cuál es el tiempo de envío?", a: "Envíos a todo el país en 24 a 72 horas hábiles según ubicación. Empaque discreto y refrigerado." },
-  { q: "¿Se puede combinar con otros péptidos?", a: "Muchos péptidos tienen efectos sinérgicos. Consultá con nosotros para recibir orientación sobre la mejor combinación para tus objetivos." },
+  { q: "¿Como se conservan estos compuestos?", a: "Segun la literatura, se almacenan en heladera (2-8 grados C) antes de abrir, protegidos de la luz. Una vez reconstituidos con agua bacteriostatica, se conservan refrigerados y se utilizan dentro de 28 dias." },
+  { q: "¿Es necesario consultar con un profesional?", a: "Siempre se recomienda consultar con un profesional de la salud antes de considerar cualquier protocolo. La informacion de este sitio es puramente educativa e informativa." },
+  { q: "¿Se pueden combinar entre si?", a: "La literatura reporta que muchos peptidos tienen efectos sinergicos. Para mas informacion sobre combinaciones, consulte con un profesional de la salud o escribanos por WhatsApp al +54 9 221 522-7060." },
 ];
 
 export const peptides: Peptide[] = [
@@ -122,10 +121,10 @@ export const peptides: Peptide[] = [
     priceOnRequest: true,
     orderWithDelay: true,
     image: "/images/peptides/ipamorelin.png",
-    shortDescription: "Presentación 5mg. El secretagogo de GH más selectivo del mercado. Solo libera GH sin tocar cortisol, prolactina ni aldosterona. El punto de entrada perfecto para quienes quieren comenzar con péptidos.",
+    shortDescription: "Presentación 5mg. El secretagogo de GH más selectivo disponible. Solo libera GH sin tocar cortisol, prolactina ni aldosterona. El punto de entrada perfecto para quienes quieren comenzar con péptidos.",
     intro: "Ipamorelin individual, sin el CJC-1295. Es el secretagogo de GH más selectivo y limpio que existe. Ideal para quien quiere empezar con algo simple y seguro, o para quien quiere agregar un secretagogo de GH a un protocolo existente sin sumar complejidad.",
     whatIs: "Ipamorelin es un pentapéptido sintético agonista del receptor GHS-R (Growth Hormone Secretagogue Receptor), el mismo receptor que activa la ghrelina (la 'hormona del hambre'). Presentación individual de 5mg. A diferencia de otros secretagogos como GHRP-6, Ipamorelin es extremadamente selectivo: SOLO libera GH sin efectos en otras hormonas.",
-    howActs: "Actúa sobre el receptor GHS-R en la glándula pituitaria estimulando la liberación de un pico de GH. Su selectividad extrema significa que no toca cortisol (no genera estrés), no toca prolactina (sin efectos hormonales cruzados) y no toca aldosterona (sin retención de líquidos excesiva). Genera un pico limpio y fisiológico de GH en los 20-30 minutos post-inyección. Esa selectividad es lo que lo hace el secretagogo más seguro del mercado.",
+    howActs: "Actúa sobre el receptor GHS-R en la glándula pituitaria estimulando la liberación de un pico de GH. Su selectividad extrema significa que no toca cortisol (no genera estrés), no toca prolactina (sin efectos hormonales cruzados) y no toca aldosterona (sin retención de líquidos excesiva). Genera un pico limpio y fisiológico de GH en los 20-30 minutos post-inyección. Esa selectividad es lo que lo hace el secretagogo más seguro disponible.",
     uses: [
       "Pico de GH limpio sin efectos hormonales secundarios",
       "Mejora notoria del sueño profundo desde los primeros días",
@@ -397,7 +396,7 @@ export const peptides: Peptide[] = [
       "Reducción de inflamación crónica por eliminación de la fuente de SASP",
       "Rejuvenecimiento tisular en todos los órganos",
       "Mejora de la función orgánica global al eliminar células disfuncionales",
-      "El péptido senolítico más avanzado disponible comercialmente",
+      "El peptido senolitico mas avanzado segun la investigacion actual",
       "Basado en investigación publicada en Cell (revista científica de alto impacto)",
     ],
     sideEffects: [
@@ -448,8 +447,8 @@ export const peptides: Peptide[] = [
     priceOnRequest: true,
     orderWithDelay: true,
     image: "/images/peptides/GLOW GHK-Cu + BPC + TB500.png",
-    shortDescription: "Presentación 70mg (GHK-Cu 50mg + BPC-157 10mg + TB-500 10mg). El blend de belleza más completo: colágeno, elastina, cicatrización y regeneración. Ahorrás USD $70 vs. compra individual.",
-    intro: "GLOW es el blend de belleza y regeneración más completo del catálogo. Combina el péptido de skincare más estudiado del mundo (GHK-Cu) con los dos péptidos de reparación más potentes (BPC-157 + TB-500). Es piel y curación en un solo vial. Comprarlos por separado costaría USD $200 — en blend: USD $130. Ahorrás $70.",
+    shortDescription: "Presentacion 70mg (GHK-Cu 50mg + BPC-157 10mg + TB-500 10mg). El blend de belleza mas completo: colageno, elastina, cicatrizacion y regeneracion.",
+    intro: "GLOW es el blend de belleza y regeneracion mas completo del catalogo. Combina el peptido de skincare mas estudiado del mundo (GHK-Cu) con los dos peptidos de reparacion mas potentes (BPC-157 + TB-500). Es piel y curacion en un solo vial.",
     whatIs: "GLOW BLEND es la combinación sinérgica de GHK-Cu (Copper Peptide, 50mg), BPC-157 (10mg) y TB-500 (10mg) en un solo vial de 70mg. GHK es un tripéptido (glicina-histidina-lisina) que el cuerpo produce naturalmente y que declina con la edad — cuando se une al cobre forma un complejo con propiedades extraordinarias para la piel y el cabello. BPC-157 y TB-500 aportan regeneración tisular profunda y antiinflamatorio sistémico.",
     howActs: "GHK-Cu estimula la producción de colágeno tipo I, III y IV (firmeza y estructura), elastina (rebote de la piel), glicosaminoglicanos (hidratación), activa las MMP para remodelación de la matriz dérmica, tiene efecto antioxidante potente y aumenta el tamaño de los folículos capilares. BPC-157 acelera la cicatrización de la piel y reduce cicatrices (ideal post-procedimientos estéticos). TB-500 promueve regeneración celular sistémica y reduce inflamación general.",
     uses: [

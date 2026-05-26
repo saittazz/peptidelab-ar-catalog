@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck, Truck, FlaskConical, MessageCircle, Sparkles, Microscope, Zap, Star } from "lucide-react";
+import { ArrowRight, ShieldCheck, BookOpen, FlaskConical, MessageCircle, Sparkles, Microscope, Zap, Star, GraduationCap, ShieldAlert } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { ProductCard } from "@/components/ProductCard";
@@ -10,30 +10,30 @@ import { peptides } from "@/data/peptides";
 
 const features = [
   {
-    icon: ShieldCheck,
-    title: "Pureza certificada",
-    text: "Cada lote analizado por HPLC con certificado de análisis disponible.",
+    icon: BookOpen,
+    title: "Informacion verificada",
+    text: "Contenido basado en literatura cientifica publicada y protocolos de investigacion documentados.",
     accent: "text-primary",
     bg: "bg-primary/10 border-primary/20",
   },
   {
-    icon: Truck,
-    title: "Envíos a todo el país",
-    text: "Logística refrigerada y discreta a toda Argentina en 24-72 horas.",
+    icon: FlaskConical,
+    title: "Fichas tecnicas completas",
+    text: "Cada compuesto con mecanismo de accion, usos reportados, efectos secundarios y protocolo de referencia.",
     accent: "text-accent",
     bg: "bg-accent/10 border-accent/20",
   },
   {
-    icon: FlaskConical,
-    title: "Asesoría especializada",
-    text: "Te orientamos sobre cada compuesto y su contexto de uso en investigación.",
+    icon: GraduationCap,
+    title: "Educacion accesible",
+    text: "Explicaciones claras sin tecnicismos innecesarios, para que cualquiera pueda entender.",
     accent: "text-primary",
     bg: "bg-primary/10 border-primary/20",
   },
   {
     icon: MessageCircle,
-    title: "Atención por WhatsApp",
-    text: "Respuesta humana, rápida y sin formularios complicados.",
+    title: "Consultas por WhatsApp",
+    text: "Si tenes dudas sobre el contenido, escribinos al WhatsApp para mas informacion.",
     accent: "text-accent",
     bg: "bg-accent/10 border-accent/20",
   },
@@ -41,8 +41,8 @@ const features = [
 
 const stats = [
   { n: "10+", l: "Compuestos" },
-  { n: "99%", l: "Pureza HPLC" },
-  { n: "24h", l: "Despacho" },
+  { n: "50+", l: "Referencias" },
+  { n: "100%", l: "Educativo" },
 ];
 
 const vials = [
@@ -92,21 +92,21 @@ const Home = () => {
             </div>
 
             <h1 className="font-display text-[1.7rem] sm:text-5xl md:text-6xl lg:text-[5rem] font-bold leading-[1.02] tracking-tight mb-7 animate-slide-in-left [animation-delay:80ms]">
-              Ciencia que{" "}
+              Todo sobre{" "}
               <span className="text-gradient relative">
-                se siente
+                péptidos
               </span>
-              .<br />
-              <span className="text-foreground/80">Péptidos</span> al alcance.
+              <br />
+              en Argentina.
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed mb-10 animate-slide-in-left [animation-delay:180ms]">
-              Catálogo curado de péptidos de alta pureza con información clara, asesoría profesional y envíos a todo el país.
+              Todo lo que necesitas saber. Informacion clara, fichas tecnicas detalladas y contenido basado en evidencia cientifica.
             </p>
 
             <div className="flex flex-wrap gap-3 animate-slide-in-left [animation-delay:280ms]">
               <PrimaryButton as={Link} to="/catalogo" className="px-7 py-3.5 text-[0.9rem]">
-                Ver catálogo <ArrowRight size={15} />
+                Explorar compuestos <ArrowRight size={15} />
               </PrimaryButton>
               <PrimaryButton as={Link} to="/que-son-los-peptidos" variant="outline" className="px-7 py-3.5 text-[0.9rem]">
                 ¿Qué son los péptidos?
@@ -150,7 +150,7 @@ const Home = () => {
             {/* Top badge */}
             <div className="shimmer-badge flex items-center gap-2 text-xs mb-2 px-3 py-1.5 rounded-full border border-border/60 relative z-10">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              Disponibles ahora
+              Compuestos destacados
             </div>
 
             {/* Vials stack */}
@@ -222,10 +222,10 @@ const Home = () => {
       <section className="py-16 md:py-28 relative">
         <div className="container">
           <div className="max-w-2xl mb-16">
-            <ScrollReveal><p className="eyebrow mb-3">Por qué PeptideLab AR</p></ScrollReveal>
+            <ScrollReveal><p className="eyebrow mb-3">Sobre este portal</p></ScrollReveal>
             <ScrollReveal delay={80}>
               <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-                Confianza, pureza<br />y atención real.
+                Informacion clara,<br />accesible y rigurosa.
               </h2>
             </ScrollReveal>
           </div>
@@ -254,11 +254,11 @@ const Home = () => {
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div>
-              <ScrollReveal><p className="eyebrow mb-3">Catálogo</p></ScrollReveal>
-              <ScrollReveal delay={80}><h2 className="text-4xl md:text-5xl font-bold">Productos destacados</h2></ScrollReveal>
+              <ScrollReveal><p className="eyebrow mb-3">Fichas informativas</p></ScrollReveal>
+              <ScrollReveal delay={80}><h2 className="text-4xl md:text-5xl font-bold">Compuestos destacados</h2></ScrollReveal>
             </div>
             <PrimaryButton as={Link} to="/catalogo" variant="outline" className="animate-fade-in-up">
-              Ver catálogo completo <ArrowRight size={14} />
+              Ver todos los compuestos <ArrowRight size={14} />
             </PrimaryButton>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -315,6 +315,20 @@ const Home = () => {
         </div>
       </section>
 
+      {/* ─── Disclaimer ─── */}
+      <section className="py-8">
+        <div className="container max-w-3xl">
+          <div className="p-5 rounded-2xl border border-warning/25 bg-warning/[0.04] flex gap-3.5">
+            <ShieldAlert size={19} className="text-warning shrink-0 mt-0.5" />
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              <strong className="text-foreground font-medium">Aviso legal:</strong>{" "}
+              Este sitio web es de caracter exclusivamente educativo e informativo. No se comercializa, promociona ni vende ningun tipo de sustancia. La informacion aqui presentada no constituye consejo medico ni reemplaza la consulta con un profesional de la salud. Para mas informacion, comunicate al{" "}
+              <a href="https://wa.me/5492215227060" target="_blank" rel="noreferrer" className="text-primary hover:underline">+54 9 221 522-7060 (WhatsApp)</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ─── CTA Banner ─── */}
       <section className="py-16 md:py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.06] via-transparent to-accent/[0.05]" />
@@ -323,31 +337,31 @@ const Home = () => {
         <div className="container relative z-10 text-center">
           <ScrollReveal>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs text-primary font-medium mb-6">
-              <Zap size={12} /> Respuesta rápida
+              <Zap size={12} /> Consultas
             </div>
           </ScrollReveal>
           <ScrollReveal delay={80}>
             <h2 className="text-4xl md:text-5xl font-bold mb-5">
-              ¿No sabés cuál elegir?
+              ¿Tenes dudas?
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={160}>
             <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-              Nuestro equipo te orienta sin compromiso. Contanos tu objetivo y te recomendamos el compuesto ideal.
+              Si necesitas mas informacion sobre algun compuesto o tema tratado en este portal, escribinos por WhatsApp.
             </p>
           </ScrollReveal>
           <div className="flex flex-wrap justify-center gap-3 animate-fade-in-up [animation-delay:240ms]">
             <PrimaryButton
               as="a"
-              href="https://wa.me/542215227060"
+              href="https://wa.me/5492215227060?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20p%C3%A9ptidos"
               target="_blank"
               rel="noreferrer"
               className="px-8 py-3.5 text-[0.9rem]"
             >
-              <MessageCircle size={17} /> Hablar con asesor
+              <MessageCircle size={17} /> Consultar por WhatsApp
             </PrimaryButton>
             <PrimaryButton as={Link} to="/como-elegir" variant="outline" className="px-7 py-3.5 text-[0.9rem]">
-              <Star size={15} /> Guía de selección
+              <Star size={15} /> Guía de elección
             </PrimaryButton>
           </div>
         </div>

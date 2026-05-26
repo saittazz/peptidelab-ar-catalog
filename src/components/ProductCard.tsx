@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, FlaskConical } from "lucide-react";
-import { Peptide, formatARS } from "@/data/peptides";
-import { StockBadge } from "./StockBadge";
+import { Peptide } from "@/data/peptides";
 
 const categoryColors: Record<string, string> = {
   "Recuperación": "from-orange-500/20 to-rose-500/10",
@@ -38,7 +37,6 @@ export const ProductCard = ({ p, viewMode = "grid" }: { p: Peptide; viewMode?: "
               <h3 className="font-display text-base font-bold leading-tight group-hover:text-gradient transition-all duration-300">
                 {p.name}
               </h3>
-              <StockBadge stock={p.stock} className="shrink-0 mt-0.5" />
             </div>
 
             <div className="flex flex-wrap gap-1 mb-2">
@@ -56,15 +54,9 @@ export const ProductCard = ({ p, viewMode = "grid" }: { p: Peptide; viewMode?: "
               {p.shortDescription}
             </p>
 
-            <div className="flex items-center justify-between pt-2.5 mt-2.5 border-t border-border/60">
-              <div>
-                <div className="font-mono text-sm font-bold text-foreground">{formatARS(p.price)}</div>
-                {p.orderWithDelay && (
-                  <div className="text-[9px] uppercase tracking-widest text-amber-400/80 font-semibold mt-0.5">Con demora</div>
-                )}
-              </div>
+            <div className="flex items-center justify-end pt-2.5 mt-2.5 border-t border-border/60">
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:gap-2 transition-all duration-300">
-                Ver ficha <ArrowRight size={12} />
+                Leer mas <ArrowRight size={12} />
               </span>
             </div>
           </div>
@@ -96,7 +88,6 @@ export const ProductCard = ({ p, viewMode = "grid" }: { p: Peptide; viewMode?: "
             </div>
           </>
         )}
-        <StockBadge stock={p.stock} className="absolute top-3 right-3" />
       </div>
 
       {/* Content */}
@@ -119,16 +110,9 @@ export const ProductCard = ({ p, viewMode = "grid" }: { p: Peptide; viewMode?: "
           {p.shortDescription}
         </p>
 
-        <div className="flex items-end justify-between pt-4 border-t border-border/60">
-          <div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground mb-0.5">Precio</div>
-            <div className="font-mono text-lg font-bold text-foreground">{formatARS(p.price)}</div>
-            {p.orderWithDelay && (
-              <div className="text-[9px] uppercase tracking-widest text-amber-400/80 font-semibold mt-0.5">Con demora</div>
-            )}
-          </div>
+        <div className="flex items-end justify-end pt-4 border-t border-border/60">
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2.5 transition-all duration-300">
-            Ver ficha <ArrowRight size={14} />
+            Leer mas <ArrowRight size={14} />
           </span>
         </div>
       </div>
