@@ -16,7 +16,7 @@ export interface Peptide {
   howActs: string;
   uses: string[];
   sideEffects: string[];
-  protocol: { dose: string; frequency: string; duration: string; route: string; notes?: string; studies?: { title: string; url: string }[]; syringes?: { name: string; url: string; volume: string; when: string }[] };
+  protocol: { dose: string; doseB?: string; frequency: string; duration: string; route: string; notes?: string; studies?: { title: string; url: string }[]; syringes?: { name: string; url: string; volume: string; when: string }[] };
   faq: { q: string; a: string }[];
 }
 
@@ -317,12 +317,12 @@ export const peptides: Peptide[] = [
     stock: "disponible",
     price: 230,
     image: "/images/peptides/Retatrutide.png",
-    shortDescription: "Presentación 10mg. Triple agonista GIP/GLP-1/Glucagón. El upgrade del Tirzepatide. Ensayos clínicos Fase 2: 24% de pérdida de peso en 48 semanas. Suprime el apetito Y quema grasa activamente con termogénesis. 1 inyección semanal.",
-    intro: "Retatrutide es el paso siguiente al Tirzepatide — y es clínicamente superior. Si el Tirzepatide actúa sobre dos receptores a la vez (GIP + GLP-1), Retatrutide actúa sobre tres simultáneamente: suma el receptor de Glucagón. Ese tercer receptor cambia todo: en vez de solo 'comer menos', el cuerpo también 'quema más activamente'. En los ensayos clínicos de Fase 2 publicados en el New England Journal of Medicine, los participantes perdieron un promedio del 24% de su peso corporal en apenas 48 semanas — sin cirugía, sin estimulantes. Es el compuesto de pérdida de grasa más potente disponible en investigación clínica hasta la fecha.",
-    whatIs: "Retatrutide (LY3437943) es un péptido sintético desarrollado por Eli Lilly — el mismo laboratorio que creó el Tirzepatide (Mounjaro/Zepbound). Es un triple agonista que activa tres receptores simultáneamente: GLP-1 (glucagon-like peptide-1), GIP (glucose-dependent insulinotropic polypeptide) y el receptor de Glucagón. Está en Fase 3 de ensayos clínicos. A diferencia de los GLP-1 convencionales que solo reducen el apetito, Retatrutide tiene un tercer mecanismo que aumenta el gasto energético — lo que significa que el cuerpo quema más calorías en reposo además de comer menos. Presentación de 10mg para protocolos completos. 1 inyección subcutánea por semana.",
+    shortDescription: "Presentación 10mg. Triple agonista GIP/GLP-1/Glucagón. El upgrade del Tirzepatide. Ensayos Fase 3 (TRIUMPH-1): 28.3% de pérdida de peso en 80 semanas. Suprime el apetito Y quema grasa activamente con termogénesis. 1 inyección semanal.",
+    intro: "Retatrutide es el paso siguiente al Tirzepatide, y los ensayos Fase 3 lo confirman. Si el Tirzepatide actúa sobre dos receptores (GIP + GLP-1), Retatrutide actúa sobre tres: suma el receptor de Glucagón. Ese tercer receptor cambia todo: en vez de solo 'comer menos', el cuerpo también 'quema más activamente'. En el ensayo pivotal de Fase 3 TRIUMPH-1, el grupo de 12mg perdió en promedio 28.3% de su peso corporal en 80 semanas, y el 45.3% de los participantes logró una pérdida mayor al 30%. Es el compuesto de pérdida de grasa con mayor eficacia documentada en ensayos clínicos controlados.",
+    whatIs: "Retatrutide (LY3437943) es un péptido sintético desarrollado por Eli Lilly — el mismo laboratorio que creó el Tirzepatide (Mounjaro/Zepbound). Es un triple agonista que activa tres receptores simultáneamente: GLP-1 (glucagon-like peptide-1), GIP (glucose-dependent insulinotropic polypeptide) y el receptor de Glucagón. Completó la Fase 3 de ensayos clínicos en 2026 y se encuentra en revisión regulatoria por la FDA. A diferencia de los GLP-1 convencionales que solo reducen el apetito, Retatrutide tiene un tercer mecanismo que aumenta el gasto energético — lo que significa que el cuerpo quema más calorías en reposo además de comer menos. Presentación de 10mg para protocolos completos. 1 inyección subcutánea por semana.",
     howActs: "Retatrutide actúa sobre tres ejes hormonales al mismo tiempo: el agonismo GLP-1 le dice al cerebro 'ya comí suficiente' — reduce el hambre, ralentiza el vaciado del estómago y mejora la secreción de insulina después de comer. El agonismo GIP mejora la función del páncreas, aumenta la sensibilidad a insulina y actúa directamente sobre el tejido graso para facilitar la lipólisis. El agonismo del receptor de Glucagón es lo que lo separa del Tirzepatide: el glucagón estimula al hígado y al tejido adiposo a quemar grasa como fuente de energía y aumenta la termogénesis — el cuerpo genera más calor quemando más calorías en reposo, incluso sin hacer nada. La combinación de los tres mecanismos produce el efecto más potente de pérdida de grasa de cualquier compuesto en investigación clínica actual.",
     uses: [
-      "Pérdida de peso superior al Tirzepatide: 24% promedio en Fase 2 (vs. 22% del Tirzepatide)",
+      "Pérdida de peso sin precedentes: 28.3% en Fase 3 TRIUMPH-1 (80 sem., dosis 12mg) — 45.3% de participantes superó el 30% de pérdida",
       "Termogénesis activa: quema más calorías en reposo por agonismo del receptor de glucagón",
       "Supresión profunda del apetito por doble mecanismo GLP-1 + GIP",
       "Mejora metabólica integral: glucosa, insulina, triglicéridos, colesterol y presión arterial",
@@ -332,18 +332,20 @@ export const peptides: Peptide[] = [
       "Ideal para quienes no alcanzaron el resultado deseado con Tirzepatide o Semaglutide",
     ],
     sideEffects: [
-      "Náuseas en el inicio del protocolo o al escalar la dosis (se resuelven en 1-2 semanas)",
-      "Reducción marcada del apetito — es el efecto buscado, pero puede ser muy pronunciado",
-      "Diarrea o constipación leve transitoria durante las primeras semanas",
-      "Posible fatiga inicial mientras el metabolismo se adapta al mayor gasto energético",
+      "Náuseas y vómitos en el inicio o al escalar la dosis — frecuencia directamente proporcional a la velocidad de escalada (ver protocolo)",
+      "Reducción marcada del apetito — es el efecto buscado, pero puede ser muy pronunciado en las primeras semanas",
+      "Diarrea, constipación o malestar abdominal leve transitorio durante las primeras semanas de cada nueva dosis",
+      "Posible fatiga inicial mientras el metabolismo se adapta al mayor gasto energético por agonismo glucagón",
     ],
     protocol: {
-      dose: "Conservadora (inicio obligatorio, sem. 1-4): 2-4 mg/semana. Estandar (meseta funcional, sem. 5-8): 4-6 mg/semana. Alta (mantenimiento, sem. 9+): 8-12 mg/semana segun tolerancia. No saltear etapas -- la escalada lenta define la tolerancia gastrointestinal. Los ensayos clinicos Fase 2 (NEJM 2023) reportan 8 mg/semana como la dosis con mayor eficacia documentada.",
+      dose: "Clinico — perdida de peso significativa (IMC >27). Protocolo oficial Fase 3 TRIUMPH-1. 4 semanas por etapa, sin saltear pasos — empezar en 4mg triplica la tasa de nauseas vs. 2mg.\n\nSem. 1-4: 2 mg\nSem. 5-8: 4 mg\nSem. 9-12: 6 mg\nSem. 13-16: 9 mg\nSem. 17+: 12 mg (mantenimiento)\n\nSi hay efectos GI al subir de etapa: mantener la dosis 2-4 semanas adicionales, no retroceder.",
+      doseB: "Conservador — bienestar y recomposicion corporal (sin obesidad ni diabetes). Basado en el grupo de 1mg del ensayo Fase 2: 8.7% perdida de peso a 48 semanas, mejor tolerancia del ensayo. Techo funcional en 4mg. 6 semanas por etapa.\n\nSem. 1-6: 0.5 mg\nSem. 7-12: 1 mg\nSem. 13-20: 2 mg\nSem. 21+: 3-4 mg (techo)\n\nOpcion split dosing: dividir la dosis en 2 inyecciones por semana (ej. lunes y jueves) reduce el pico de concentracion ~28% y baja la incidencia de nauseas.",
       frequency: "1 inyeccion por semana. Mismo dia y horario cada semana (ej: todos los lunes por la manana). La consistencia en el ritmo semanal mejora la tolerancia.",
-      duration: "Vial 10mg: 2-5 semanas segun dosis de escalada. Para resultados clinicamente significativos: protocolos de 24-48 semanas continuos (maxima perdida de grasa en ensayos Fase 2: semana 48). Mantenimiento indefinido posible bajo supervision medica.",
+      duration: "Vial 10mg: 2-5 semanas segun etapa de escalada (en 2mg = 5 semanas; en 12mg = menos de 1 semana). Para resultados clinicamente significativos: minimo 24 semanas; maxima eficacia documentada en Fase 3 a semana 80. Mantenimiento indefinido posible bajo supervision medica.",
       route: "Subcutanea: abdomen (zona lateral al ombligo), muslo anterior o parte posterior del brazo. Rotar sitio cada semana. Evitar inyectar en la misma zona varias semanas seguidas. Temperatura ambiente antes de inyectar (sacar de heladera 15-20 min antes).",
-      notes: "PROTOCOLO DE REFERENCIA — La informacion sobre dosis, frecuencia y duracion presentada en esta tabla es de caracter exclusivamente informativo, compilada a partir de literatura cientifica publicada y fuentes especializadas disponibles en internet. Retatrutide se encuentra actualmente en Fase 3 de ensayos clinicos — NO tiene aprobacion regulatoria final (FDA/ANMAT) al momento de esta publicacion. NO constituye prescripcion medica ni recomendacion terapeutica. CONSULTE SIEMPRE CON UN PROFESIONAL DE LA SALUD calificado antes de iniciar cualquier protocolo. Contraindicado en embarazo, lactancia, historial personal o familiar de carcinoma medular de tiroides (CMT), sindrome de neoplasia endocrina multiple tipo 2 (NEM-2), pancreatitis activa o recurrente y enfermedad renal o hepatica severa.",
+      notes: "PROTOCOLO DE REFERENCIA — La informacion sobre dosis, frecuencia y duracion presentada en esta tabla es de caracter exclusivamente informativo, basada en el protocolo del ensayo pivotal Fase 3 TRIUMPH-1 (Eli Lilly, 2026) y literatura cientifica publicada. Retatrutide completo Fase 3 exitosamente en 2026 y se encuentra en revision regulatoria por la FDA — NO tiene aprobacion final al momento de esta publicacion. NO constituye prescripcion medica ni recomendacion terapeutica. CONSULTE SIEMPRE CON UN PROFESIONAL DE LA SALUD calificado antes de iniciar cualquier protocolo. Contraindicado en embarazo, lactancia, historial personal o familiar de carcinoma medular de tiroides (CMT), sindrome de neoplasia endocrina multiple tipo 2 (NEM-2), pancreatitis activa o recurrente y enfermedad renal o hepatica severa.",
       studies: [
+        { title: "TRIUMPH-1: Phase 3 Obesity Trial — Retatrutide 28.3% weight loss at 80 weeks — Eli Lilly (2026)", url: "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-delivered-powerful-weight-loss" },
         { title: "Triple-Hormone-Receptor Agonist Retatrutide for Obesity — A Phase 2 Trial — Jastreboff et al., N Engl J Med (2023)", url: "https://www.nejm.org/doi/full/10.1056/NEJMoa2301972" },
         { title: "Retatrutide in type 2 diabetes and obesity — Phase 2b results — Hartman et al., Lancet (2023)", url: "https://pubmed.ncbi.nlm.nih.gov/37385276/" },
         { title: "GIP and GLP-1 as endocrine network: dual and triple agonists — Finan et al., Sci Transl Med (2015)", url: "https://pubmed.ncbi.nlm.nih.gov/26041706/" },
@@ -353,13 +355,13 @@ export const peptides: Peptide[] = [
           name: "BD Ultra-Fine 0.5ml — Aguja 31G 6mm (caja x100u)",
           url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-05ml-aguja-31-g-6mm-100u/p/MLA23350872",
           volume: "0.5 ml",
-          when: "Ideal para la fase de escalada inicial (semanas 1-4, dosis 2-4 mg). Con reconstitucion concentrada (1ml de agua en vial 10mg = 10 mg/ml): 2mg = 0.2ml y 4mg = 0.4ml — la de 0.5ml cubre estas dosis con buena precision. Para escalada mas gradual (reconstituir con 2ml = 5mg/ml): 2mg = 0.4ml, sigue entrando en 0.5ml.",
+          when: "Ideal para las Etapas 1 y 2 del protocolo (sem. 1-8, dosis 2-4 mg). Con reconstitucion concentrada (1ml de agua en vial 10mg = 10mg/ml): 2mg = 0.2ml y 4mg = 0.4ml — la de 0.5ml cubre estas dosis con precision. Para reconstitucion menos concentrada (2ml = 5mg/ml): 2mg = 0.4ml, tambien entra en 0.5ml.",
         },
         {
           name: "BD Ultra-Fine 1ml — Aguja 31G 6mm (caja x50u)",
           url: "https://www.mercadolibre.com.ar/bd-ultra-fine-jeringa-de-insulina-1ml-aguja-31-g-6mm-50u/up/MLAU152011225",
           volume: "1 ml",
-          when: "Recomendada para la fase de mantenimiento (6-12 mg/semana). Con reconstitucion concentrada (10mg/ml con 1ml de agua): 6mg = 0.6ml y 8mg = 0.8ml caben en 1ml con precision. Para 10-12mg se necesitan dos viales o ajustar la concentracion. La de 1ml es la solucion practica para el protocolo avanzado semanal.",
+          when: "Necesaria desde la Etapa 3 en adelante (sem. 9+, dosis 6-12 mg). Con reconstitucion concentrada (10mg/ml): 6mg = 0.6ml, 9mg = 0.9ml y 12mg = 1.2ml (requiere dos extracciones). Para la dosis de mantenimiento de 12mg la opcion mas practica es usar 2 viales reconstituidos a 10mg/ml y extraer 0.6ml de cada uno.",
         },
       ],
     },

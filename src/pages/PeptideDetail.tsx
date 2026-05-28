@@ -93,14 +93,16 @@ const PeptideDetail = () => {
               <Section title="Protocolo de referencia">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
-                    ["Dosis", p.protocol.dose],
+                    ...(p.protocol.doseB
+                      ? [["Dosis — Perfil clinico", p.protocol.dose], ["Dosis — Perfil conservador", p.protocol.doseB]]
+                      : [["Dosis", p.protocol.dose]]),
                     ["Frecuencia", p.protocol.frequency],
                     ["Duración", p.protocol.duration],
                     ["Vía", p.protocol.route],
                   ].map(([k, v]) => (
                     <div key={k} className="border border-border/60 rounded-xl bg-card/50 px-4 py-4 flex flex-col gap-1.5">
                       <span className="text-[0.7rem] font-bold uppercase tracking-widest text-primary">{k}</span>
-                      <p className="text-[0.9rem] text-foreground leading-relaxed">{v}</p>
+                      <p className="text-[0.9rem] text-foreground leading-relaxed whitespace-pre-line">{v}</p>
                     </div>
                   ))}
                 </div>
